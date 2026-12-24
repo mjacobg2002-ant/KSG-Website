@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight, Code2, Search, BarChart3, RefreshCw, FileText, PhoneMissed, MapPin } from "lucide-react";
 import { AnimatedSection } from "../components/AnimatedSection";
 import { SEOHead, SITE } from "../components/SEOHead";
+import { ServiceArea } from "../components/ServiceArea";
 import { SpeedToLeadPromo } from "../components/SpeedToLeadPromo";
 
 const services = [
@@ -60,8 +61,8 @@ export function ServicesPage() {
   return (
     <div>
       <SEOHead
-        title="Services — Websites, CRM, SEO, GBP & Ads for Service Businesses | Kind Supply Digital"
-        description="Client-acquisition websites, missed-call text-back CRM systems, Google Business Profile buildout, keyword analytics, SEO, and paid ads management for home services, behavioral health, legal, and dental businesses."
+        title="Marketing Services & Lead Systems | Kind Supply Digital"
+        description="Websites, missed-call text-back, Google Business Profile, SEO, and paid ads from Kind Supply Digital. See what each service includes, then book 15 minutes."
         keywords="client acquisition website, missed call text back, CRM for home services, Google Business Profile optimization, keyword analytics, local SEO agency, Google Ads management, behavioral health marketing, HVAC marketing, law firm lead generation, dental marketing"
         canonical={`${SITE}/services`}
         structuredData={[
@@ -102,7 +103,7 @@ export function ServicesPage() {
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <AnimatedSection>
             <p
-              className="text-blue-300/30 uppercase tracking-[0.3em] mb-6"
+              className="text-blue-300/80 uppercase tracking-[0.3em] mb-6"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
             >
               Services
@@ -119,7 +120,7 @@ export function ServicesPage() {
               The Services That Built Our Name, Now for Every Niche We Serve
             </h1>
             <p
-              className="text-white/40 max-w-3xl"
+              className="text-white/65 max-w-3xl"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", lineHeight: "1.8" }}
             >
               Everything we've delivered for behavioral health providers &mdash; websites, SEO,
@@ -157,7 +158,7 @@ export function ServicesPage() {
                       {s.title}
                     </h2>
                     <p
-                      className="text-white/40"
+                      className="text-white/65"
                       style={{ fontFamily: "'Inter', sans-serif", fontSize: "1rem", lineHeight: "1.9" }}
                     >
                       {s.desc}
@@ -166,13 +167,13 @@ export function ServicesPage() {
                   <div className="flex items-center">
                     <div className="w-full p-8 border border-blue-400/8 hover:border-blue-400/20 transition-colors duration-500">
                       <p
-                        className="text-blue-300/30 uppercase tracking-[0.15em] mb-3"
+                        className="text-blue-300/80 uppercase tracking-[0.15em] mb-3"
                         style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.65rem", fontWeight: 600 }}
                       >
                         Best For
                       </p>
                       <p
-                        className="text-white/50"
+                        className="text-white/65"
                         style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.95rem", lineHeight: "1.7" }}
                       >
                         {s.bestFor}
@@ -185,6 +186,8 @@ export function ServicesPage() {
           ))}
         </div>
       </section>
+
+      <ServiceArea />
 
       {/* CTA */}
       <section className="py-32 border-t border-white/5">
@@ -201,18 +204,18 @@ export function ServicesPage() {
               Not Sure Where to Start?
             </h2>
             <p
-              className="text-white/40 mb-12 max-w-2xl mx-auto"
+              className="text-white/65 mb-12 max-w-2xl mx-auto"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", lineHeight: "1.8" }}
             >
-              Book a free consultation and we'll audit your current site, your Google presence,
+              Book 15 minutes and we'll audit your current site, your Google presence,
               and what happens when someone calls you after hours &mdash; then recommend a clear path forward.
             </p>
             <Link
-              to="/contact"
+              to="/book"
               className="inline-flex items-center gap-3 px-12 py-5 bg-blue-500 text-[#0f172a] font-medium hover:bg-blue-400 transition-all duration-300 group"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", fontWeight: 500, letterSpacing: "0.05em" }}
             >
-              Get Your Free Consultation
+              Book 15 Minutes
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </AnimatedSection>

@@ -1,18 +1,17 @@
+import { Link } from "react-router";
 import { ArrowRight, Mail, Calendar, MessageCircle } from "lucide-react";
 import { AnimatedSection } from "../components/AnimatedSection";
 import { SEOHead } from "../components/SEOHead";
 import { RoiHandoff } from "../components/dental/RoiHandoff";
 
-const BOOKING_URL = "https://calendar.app.google/SWzpdnhRzBQ5JfPp9";
 const EMAIL = "partnerships@kindsupplydigital.com";
 
 export function ContactPage() {
   return (
     <div>
       <SEOHead
-        title="Get Your Free Consultation | Kind Supply Digital"
-        description="Book a free strategy call with Kind Supply Digital, or text us directly. We build client-acquisition websites, lead-rescue CRM systems, and growth marketing for home services, behavioral health, legal, and dental businesses. Response within 24 hours."
-        keywords="contact Kind Supply Digital, book a call, free consultation, website quote, CRM setup, free website audit, nationwide marketing agency"
+        title="Contact Us | Kind Supply Digital"
+        description="Contact Kind Supply Digital: book 15 minutes with the founder, text us, or email about dental websites, local SEO, and Google Ads. Replies within 24 hours."
         canonical="https://www.kindsupplydigital.com/contact"
         structuredData={{
           "@type": "ContactPage",
@@ -38,7 +37,7 @@ export function ContactPage() {
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <AnimatedSection>
             <p
-              className="text-blue-300/50 uppercase tracking-[0.3em] mb-6"
+              className="text-blue-300/80 uppercase tracking-[0.3em] mb-6"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
             >
               Contact
@@ -63,20 +62,20 @@ export function ContactPage() {
             </p>
             <div className="mb-6">
               <p
-                className="text-blue-300/30 uppercase tracking-[0.15em] mb-3"
+                className="text-blue-300/80 uppercase tracking-[0.15em] mb-3"
                 style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.65rem", fontWeight: 600 }}
               >
                 What to expect
               </p>
               <ul className="space-y-2">
                 {[
-                  "A 20–30 minute conversation about your goals and challenges",
+                  "A 15-minute conversation about your goals and challenges",
                   "An honest assessment of your current digital presence",
                   "Clear recommendations on where to focus first",
                 ].map((item) => (
                   <li
                     key={item}
-                    className="text-white/50 flex items-start gap-2"
+                    className="text-white/65 flex items-start gap-2"
                     style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", lineHeight: "1.6" }}
                   >
                     <span className="text-blue-400/30 mt-1 shrink-0">—</span>
@@ -86,7 +85,7 @@ export function ContactPage() {
               </ul>
             </div>
             <p
-              className="text-white/35"
+              className="text-white/65"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", lineHeight: "1.6" }}
             >
               No pressure, no cookie-cutter pitch. Just a real conversation about what growth could
@@ -101,11 +100,9 @@ export function ContactPage() {
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <AnimatedSection>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Book a call — primary */}
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              {/* Book — primary */}
+              <Link
+                to="/book"
                 className="group flex flex-col justify-between p-8 border border-blue-400/40 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-400/70 transition-all duration-300 min-h-[240px]"
               >
                 <div>
@@ -116,7 +113,7 @@ export function ContactPage() {
                     className="text-white mb-3"
                     style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", fontWeight: 400 }}
                   >
-                    Book a strategy call
+                    Book 15 Minutes
                   </h2>
                   <p
                     className="text-white/60"
@@ -132,7 +129,7 @@ export function ContactPage() {
                   Pick a time
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                 </span>
-              </a>
+              </Link>
 
               {/* Text us — chat widget */}
               <div className="flex flex-col justify-between p-8 border border-white/15 bg-white/5 min-h-[240px]">
@@ -155,7 +152,7 @@ export function ContactPage() {
                   </p>
                 </div>
                 <span
-                  className="inline-flex items-center gap-2 text-white/45 mt-6"
+                  className="inline-flex items-center gap-2 text-white/65 mt-6"
                   style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.85rem", fontWeight: 500, letterSpacing: "0.03em" }}
                 >
                   Bottom-right corner ↘

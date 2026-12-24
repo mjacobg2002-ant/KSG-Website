@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router";
+import { BOOK_PATH } from "../siteConfig";
 import { ArrowRight, Check, MessageSquare, Phone, PhoneMissed, RotateCcw, Siren, CalendarCheck } from "lucide-react";
 import { SEOHead, SITE } from "../components/SEOHead";
-import { BOOK_CALL_URL } from "../components/dental/dentalConfig";
 import { Eyebrow, INTER, body, buttonText, cleanText, display, focusScope, ghostButton, goldButton, inputClass, labelClass, labelStyle, leadError, loadSavedLead, mailto, postLead, recordToolLead, saveLead, useQueryParams } from "../components/funnel/ui";
 
 const PAGE_URL = `${SITE}/demo-call`;
@@ -162,8 +162,8 @@ export function DemoCallPage() {
   return (
     <div className={focusScope}>
       <SEOHead
-        title="Lead Rescue Missed-Call Simulator for Dental Practices | Kind Supply Digital"
-        description="Watch what happens when a new patient calls your dental practice after hours: the missed call, the automatic text-back 42 seconds later, and the lead landing in your pipeline."
+        title="Dental Missed-Call Simulator | Kind Supply Digital"
+        description="See what happens when a new patient calls your dental practice after hours: the missed call, the text back 42 seconds later, and the lead in your pipeline."
         keywords="missed call text back dental, dental missed call simulator, Lead Rescue System, after hours dental calls"
         canonical={PAGE_URL}
       />
@@ -198,7 +198,7 @@ export function DemoCallPage() {
             </button>
           </div>
           {gateError && <p role="alert" className="text-[#f0a8a4] mt-3" style={body("0.9rem")}>{gateError}</p>}
-          <label className="inline-flex items-center gap-2.5 mt-4 min-h-[44px] text-white/55 cursor-pointer" style={body("0.85rem")}>
+          <label className="inline-flex items-center gap-2.5 mt-4 min-h-[44px] text-white/65 cursor-pointer" style={body("0.85rem")}>
             <input type="checkbox" className="w-4 h-4 accent-[#caa34e]" checked={realTime} onChange={(e) => setRealTime(e.target.checked)} />
             Play the 42-second wait in real time (default is sped up)
           </label>
@@ -213,22 +213,22 @@ export function DemoCallPage() {
             <div className="relative rounded-[2.4rem] border border-white/15 bg-[#060b16] p-3 shadow-2xl">
               <div className="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-5 rounded-b-2xl bg-[#060b16] z-10" aria-hidden="true" />
               <div className="rounded-[1.9rem] bg-[#0f172a] overflow-hidden h-[560px] flex flex-col" role="group" aria-label="Patient's phone screen">
-                <div className="flex items-center justify-between px-6 pt-3 pb-2 text-white/50" style={{ fontFamily: INTER, fontSize: "0.7rem", fontWeight: 600 }}>
+                <div className="flex items-center justify-between px-6 pt-3 pb-2 text-white/65" style={{ fontFamily: INTER, fontSize: "0.7rem", fontWeight: 600 }}>
                   <span>9:47</span>
                   <span>Tue &middot; after hours</span>
                 </div>
 
                 {phase === "idle" && (
                   <div className="flex-1 flex flex-col items-center justify-center text-center px-8">
-                    <Phone size={30} className="text-white/25 mb-5" aria-hidden="true" />
-                    <p className="text-white/55" style={body("0.92rem")}>Press &ldquo;Simulate After-Hours Missed Call&rdquo; to start.</p>
+                    <Phone size={30} className="text-white/65 mb-5" aria-hidden="true" />
+                    <p className="text-white/65" style={body("0.92rem")}>Press &ldquo;Simulate After-Hours Missed Call&rdquo; to start.</p>
                   </div>
                 )}
 
                 {(phase === "ringing" || phase === "missed") && (
                   <div className="flex-1 flex flex-col items-center justify-between py-10 px-6 text-center" aria-live="polite">
                     <div>
-                      <p className="text-white/50 uppercase mb-3" style={{ fontFamily: INTER, fontSize: "0.68rem", letterSpacing: "0.2em", fontWeight: 600 }}>
+                      <p className="text-white/65 uppercase mb-3" style={{ fontFamily: INTER, fontSize: "0.68rem", letterSpacing: "0.2em", fontWeight: 600 }}>
                         {phase === "ringing" ? `Calling ${officeName}…` : "Call ended"}
                       </p>
                       <p className="text-white" style={{ fontFamily: INTER, fontSize: "1.5rem", fontWeight: 500 }}>{CALLER}</p>
@@ -253,14 +253,14 @@ export function DemoCallPage() {
 
                 {phase === "counting" && (
                   <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
-                    <p className="text-white/50 uppercase mb-4" style={{ fontFamily: INTER, fontSize: "0.68rem", letterSpacing: "0.2em", fontWeight: 600 }}>Since the missed call</p>
+                    <p className="text-white/65 uppercase mb-4" style={{ fontFamily: INTER, fontSize: "0.68rem", letterSpacing: "0.2em", fontWeight: 600 }}>Since the missed call</p>
                     <p className="text-white tabular-nums" role="timer" aria-label={`${seconds} seconds since the missed call`} style={{ fontFamily: INTER, fontSize: "4rem", fontWeight: 300, lineHeight: 1 }}>
                       {clock(seconds)}
                     </p>
                     <div className="w-44 h-1 bg-white/10 mt-6" aria-hidden="true">
                       <div className="h-full bg-blue-500 transition-[width] duration-200 ease-linear" style={{ width: `${(seconds / TEXT_AT) * 100}%` }} />
                     </div>
-                    <p className="text-white/55 mt-6" style={body("0.86rem")}>
+                    <p className="text-white/65 mt-6" style={body("0.86rem")}>
                       {seconds < 30 ? "The patient is already back on Google, looking at the next dentist." : "Lead Rescue is sending a text…"}
                     </p>
                   </div>
@@ -274,7 +274,7 @@ export function DemoCallPage() {
                       </div>
                       <div className="min-w-0">
                         <p className="text-white truncate" style={{ fontFamily: INTER, fontSize: "0.85rem", fontWeight: 600 }}>{name || "Your practice"}</p>
-                        <p className="text-white/45" style={{ fontFamily: INTER, fontSize: "0.7rem" }}>Text message &middot; 0:42 after the call</p>
+                        <p className="text-white/65" style={{ fontFamily: INTER, fontSize: "0.7rem" }}>Text message &middot; 0:42 after the call</p>
                       </div>
                     </div>
                     <div ref={thread} className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-3" aria-live="polite">
@@ -293,7 +293,7 @@ export function DemoCallPage() {
                     </div>
                     {phase === "texted" && (
                       <div className="px-4 pb-5 pt-3 border-t border-white/8">
-                        <p className="text-white/50 mb-2.5" style={{ fontFamily: INTER, fontSize: "0.72rem", fontWeight: 500 }}>Reply as the patient:</p>
+                        <p className="text-white/65 mb-2.5" style={{ fontFamily: INTER, fontSize: "0.72rem", fontWeight: 500 }}>Reply as the patient:</p>
                         <div className="flex flex-wrap gap-2">
                           {(Object.keys(REPLIES) as Choice[]).map((c) => (
                             <button key={c} type="button" onClick={() => reply(c)} className="funnel-in min-h-[44px] px-4 rounded-full border border-blue-400/60 text-blue-200 hover:bg-blue-500 hover:text-[#0f172a] transition-colors" style={{ fontFamily: INTER, fontSize: "0.84rem", fontWeight: 600 }}>
@@ -308,7 +308,7 @@ export function DemoCallPage() {
               </div>
             </div>
             {running && (
-              <button type="button" onClick={reset} className="mx-auto mt-4 flex items-center gap-2 min-h-[44px] px-3 text-white/55 hover:text-white transition-colors" style={body("0.85rem")}>
+              <button type="button" onClick={reset} className="mx-auto mt-4 flex items-center gap-2 min-h-[44px] px-3 text-white/65 hover:text-white transition-colors" style={body("0.85rem")}>
                 <RotateCcw size={14} aria-hidden="true" /> Reset
               </button>
             )}
@@ -319,7 +319,7 @@ export function DemoCallPage() {
             <div className="border border-white/12 bg-[#0c1525]">
               <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10">
                 <p className="text-white" style={{ fontFamily: INTER, fontSize: "0.95rem", fontWeight: 600 }}>Lead Pipeline{name ? ` · ${name}` : ""}</p>
-                <p className="text-white/45" style={{ fontFamily: INTER, fontSize: "0.72rem", letterSpacing: "0.08em" }}>LIVE</p>
+                <p className="text-white/65" style={{ fontFamily: INTER, fontSize: "0.72rem", letterSpacing: "0.08em" }}>LIVE</p>
               </div>
               <div className="p-5 sm:p-6 min-h-[230px]" aria-live="polite">
                 {phase === "triaged" && choice ? (
@@ -340,16 +340,16 @@ export function DemoCallPage() {
                   </div>
                 ) : (
                   <div className="h-full min-h-[180px] border border-dashed border-white/15 flex items-center justify-center text-center px-6">
-                    <p className="text-white/45" style={body("0.92rem")}>
+                    <p className="text-white/65" style={body("0.92rem")}>
                       {phase === "idle" ? "Rescued leads land here, each with a dollar value attached." : phase === "texted" ? "Waiting on the patient's reply. Tap one of the pills on the phone." : "Nothing yet. Without a text-back, this is where the story ends."}
                     </p>
                   </div>
                 )}
               </div>
               <div className="px-5 sm:px-6 py-4 border-t border-white/10">
-                <p className="text-white/45 uppercase mb-3" style={{ fontFamily: INTER, fontSize: "0.66rem", letterSpacing: "0.18em", fontWeight: 600 }}>Activity log</p>
+                <p className="text-white/65 uppercase mb-3" style={{ fontFamily: INTER, fontSize: "0.66rem", letterSpacing: "0.18em", fontWeight: 600 }}>Activity log</p>
                 {log.length === 0 ? (
-                  <p className="text-white/35" style={body("0.84rem")}>No activity yet.</p>
+                  <p className="text-white/65" style={body("0.84rem")}>No activity yet.</p>
                 ) : (
                   <ol className="flex flex-col gap-1.5">
                     {log.map((line, i) => (
@@ -359,7 +359,7 @@ export function DemoCallPage() {
                 )}
               </div>
             </div>
-            <p className="text-white/40 mt-4" style={body("0.8rem")}>
+            <p className="text-white/65 mt-4" style={body("0.8rem")}>
               Simulation with a sample caller. The text asks no health questions, and the {EST_VALUE} figure is an illustrative first-year patient value, not a promise.
             </p>
           </div>
@@ -400,7 +400,7 @@ export function DemoCallPage() {
                   {send === "sending" ? "Sending…" : "Send a Real Test Text to My Phone"}
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </button>
-                <p className="text-white/45 mt-3" style={body("0.78rem")}>
+                <p className="text-white/65 mt-3" style={body("0.78rem")}>
                   By submitting, you agree to receive one demo text message from Kind Supply Digital at this number. Message and data rates may apply. We won't add you to a list.
                 </p>
                 {send === "error" && <p role="alert" className="text-[#f0a8a4] mt-3" style={body("0.9rem")}>{sendError}</p>}
@@ -415,8 +415,8 @@ export function DemoCallPage() {
           )}
 
           <div className="flex flex-wrap gap-3 mt-12 pt-8 border-t border-white/10">
-            <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className={ghostButton} style={buttonText}>Book 15 minutes</a>
-            <Link to="/dental-roi" className={ghostButton} style={buttonText}>What are missed calls costing you?</Link>
+            <Link to={BOOK_PATH} className={ghostButton} style={buttonText}>Book 15 Minutes</Link>
+            <Link to="/calculator" className={ghostButton} style={buttonText}>What are missed calls costing you?</Link>
           </div>
         </div>
       </section>

@@ -11,7 +11,7 @@ export function LegalSection({ title, children }: { title: string; children: Rea
         <h2
           className="text-white mb-5"
           style={{
-            fontFamily: "'Playfair Display', serif",
+            fontFamily: "'Playfair Display', 'Playfair Fallback', serif",
             fontSize: "1.6rem",
             fontWeight: 400,
             lineHeight: 1.3,
@@ -29,8 +29,8 @@ export function LegalSection({ title, children }: { title: string; children: Rea
 export function LegalText({ children }: { children: ReactNode }) {
   return (
     <p
-      className="text-white/45"
-      style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.95rem", lineHeight: "1.9" }}
+      className="text-white/65"
+      style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.95rem", lineHeight: "1.9" }}
     >
       {children}
     </p>
@@ -45,8 +45,8 @@ export function LegalList({ items }: { items: (string | ReactNode)[] }) {
         <li key={i} className="flex items-start gap-3">
           <span className="text-blue-400/40 mt-2 w-1 h-1 rounded-full bg-blue-400/40 shrink-0" aria-hidden="true" />
           <span
-            className="text-white/45"
-            style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.95rem", lineHeight: "1.9" }}
+            className="text-white/65"
+            style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.95rem", lineHeight: "1.9" }}
           >
             {item}
           </span>
@@ -77,15 +77,15 @@ export function LegalLayout({
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <AnimatedSection>
             <p
-              className="text-blue-300/30 uppercase tracking-[0.3em] mb-6"
-              style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
+              className="text-blue-300/80 uppercase tracking-[0.3em] mb-6"
+              style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
             >
               {eyebrow}
             </p>
             <h1
               className="text-white mb-6"
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Playfair Display', 'Playfair Fallback', serif",
                 fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)",
                 fontWeight: 400,
                 lineHeight: 1.15,
@@ -95,14 +95,14 @@ export function LegalLayout({
               {title}
             </h1>
             <p
-              className="text-white/50 mb-6"
-              style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.02rem", lineHeight: "1.85" }}
+              className="text-white/65 mb-6"
+              style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "1.02rem", lineHeight: "1.85" }}
             >
               {intro}
             </p>
             <p
-              className="text-white/25"
-              style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem", letterSpacing: "0.05em" }}
+              className="text-white/65"
+              style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.8rem", letterSpacing: "0.05em" }}
             >
               Effective {effectiveDate}
             </p>
@@ -123,7 +123,7 @@ export function LegalLayout({
             <h2
               className="text-white mb-5"
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Playfair Display', 'Playfair Fallback', serif",
                 fontSize: "clamp(1.8rem, 3.5vw, 2.4rem)",
                 fontWeight: 400,
                 lineHeight: 1.2,
@@ -132,8 +132,8 @@ export function LegalLayout({
               Questions About This Policy?
             </h2>
             <p
-              className="text-white/45 mb-8"
-              style={{ fontFamily: "'Inter', sans-serif", fontSize: "1rem", lineHeight: "1.8" }}
+              className="text-white/65 mb-8"
+              style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "1rem", lineHeight: "1.8" }}
             >
               We're happy to explain anything here in plain language. Reach out at{" "}
               <a
@@ -147,7 +147,7 @@ export function LegalLayout({
             <Link
               to="/contact"
               className="inline-flex items-center gap-3 px-10 py-4 bg-blue-500 text-[#0f172a] font-medium hover:bg-blue-400 transition-all duration-300 group"
-              style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", fontWeight: 500, letterSpacing: "0.05em" }}
+              style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.9rem", fontWeight: 500, letterSpacing: "0.05em" }}
             >
               Contact Us
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />

@@ -27,7 +27,12 @@ const staticRoutes = [
   { path: "/", changefreq: "weekly", priority: "1.0", lastmod: today },
   { path: "/services", changefreq: "monthly", priority: "0.9", lastmod: today },
   { path: "/dental-marketing", changefreq: "monthly", priority: "0.9", lastmod: today },
-  { path: "/dental-roi", changefreq: "monthly", priority: "0.8", lastmod: today },
+  { path: "/home-services", changefreq: "monthly", priority: "0.7", lastmod: today },
+  { path: "/behavioral-health", changefreq: "monthly", priority: "0.7", lastmod: today },
+  { path: "/law-firms", changefreq: "monthly", priority: "0.7", lastmod: today },
+  { path: "/free-assessment", changefreq: "monthly", priority: "0.8", lastmod: today },
+  { path: "/book", changefreq: "monthly", priority: "0.7", lastmod: today },
+  { path: "/calculator", changefreq: "monthly", priority: "0.8", lastmod: today },
   { path: "/audit", changefreq: "monthly", priority: "0.8", lastmod: today },
   { path: "/demo-call", changefreq: "monthly", priority: "0.8", lastmod: today },
   { path: "/start", changefreq: "monthly", priority: "0.6", lastmod: today },
@@ -64,6 +69,9 @@ ${urls}
 
 const robots = `User-agent: *
 Allow: /
+Disallow: /cart
+Disallow: /speed-to-lead/welcome
+Disallow: /api/
 
 Sitemap: ${SITE}/sitemap.xml
 `;

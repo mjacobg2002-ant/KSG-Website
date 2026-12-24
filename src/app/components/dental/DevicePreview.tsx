@@ -75,8 +75,8 @@ export function DevicePreview({
             <span className="w-2 h-2 rounded-full bg-white/15" />
           </span>
           <span
-            className="flex-1 max-w-[18rem] mx-auto text-center truncate text-white/45 bg-white/[0.04] px-3 py-0.5"
-            style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.68rem", letterSpacing: "0.02em" }}
+            className="flex-1 max-w-[18rem] mx-auto text-center truncate text-white/65 bg-white/[0.04] px-3 py-0.5"
+            style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.68rem", letterSpacing: "0.02em" }}
           >
             {url}
           </span>

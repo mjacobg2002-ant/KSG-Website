@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
+import { BOOK_PATH } from "../siteConfig";
+import { track } from "../track";
 import { ArrowRight, Check, ChevronDown, Link2, PhoneMissed, MousePointerClick, ShieldCheck } from "lucide-react";
 import { LeadGate } from "../components/funnel/LeadGate";
 import { SEOHead, SITE } from "../components/SEOHead";
 import { RangeField } from "../components/dental/RoiControls";
-import { AGREEMENT_PATH, BOOK_CALL_URL, GUARANTEE, PACKAGE, STANDALONE, usd } from "../components/dental/dentalConfig";
+import { AGREEMENT_PATH, GUARANTEE, PACKAGE, STANDALONE, usd } from "../components/dental/dentalConfig";
 import {
   DEFAULT_INPUTS,
   LIMITS,
@@ -220,10 +222,12 @@ export function DentalRoiPage() {
   return (
     <div className="[&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-blue-300 [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-blue-300">
       <SEOHead
-        title="Dental Patient Leak & ROI Calculator | Kind Supply Digital"
-        description="Estimate how much new-patient revenue your dental practice loses each month to missed calls and website visitors who don't book, with every assumption and source listed."
+        title="Dental ROI & Patient Leak Calculator | Kind Supply Digital"
+        description="Estimate the new-patient revenue your dental practice loses each month to missed calls and visitors who don't book. Every assumption and source is listed."
         keywords="dental ROI calculator, dental marketing ROI, missed calls dental practice, dental new patient calculator, dental website conversion rate"
         canonical={PAGE_URL}
+        ogImage="calculator"
+        ogImageAlt="Dental patient leak and ROI calculator by Kind Supply Digital"
         structuredData={[
           {
             "@type": "WebApplication",
@@ -272,7 +276,10 @@ export function DentalRoiPage() {
         title="See what your practice is losing each month"
         text="Enter your practice name and work email to open the calculator."
         cta="Open the calculator"
-        onUnlock={(l) => !practice && setPractice(l.practiceName)}
+        onUnlock={(l) => {
+          track("calculator_complete");
+          if (!practice) setPractice(l.practiceName);
+        }}
       >
       <section className="py-8 sm:py-12" aria-label="Calculator">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -282,7 +289,7 @@ export function DentalRoiPage() {
 
             <div className="mb-7">
               <label htmlFor="roi-practice" className="block text-white mb-2" style={{ fontFamily: INTER, fontSize: "0.98rem", fontWeight: 500 }}>
-                Practice name <span className="text-white/50 font-normal">(optional)</span>
+                Practice name <span className="text-white/65 font-normal">(optional)</span>
               </label>
               <input
                 id="roi-practice"
@@ -293,7 +300,7 @@ export function DentalRoiPage() {
                 onChange={(e) => setPractice(e.target.value.slice(0, MAX_PRACTICE_LENGTH))}
                 onBlur={(e) => setPractice(cleanPractice(e.target.value))}
                 placeholder="Your practice"
-                className="w-full h-11 px-3 bg-white/[0.04] border border-white/25 text-white placeholder:text-white/35 focus:border-blue-400 focus:outline-none"
+                className="w-full h-11 px-3 bg-white/[0.04] border border-white/25 text-white placeholder:text-white/55 focus:border-blue-400 focus:outline-none"
                 style={{ fontFamily: INTER, fontSize: "1rem", borderRadius: 0 }}
               />
             </div>
@@ -347,7 +354,7 @@ export function DentalRoiPage() {
                         className={`min-h-[52px] px-3 py-2 text-left transition-colors ${on ? "bg-blue-500 text-[#0f172a]" : "bg-transparent text-white/75 hover:bg-white/[0.06]"}`}
                       >
                         <span className="block" style={{ fontFamily: INTER, fontSize: "0.88rem", fontWeight: 600, lineHeight: 1.25 }}>{title}</span>
-                        <span className={`block ${on ? "text-[#0f172a]/75" : "text-white/50"}`} style={{ fontFamily: INTER, fontSize: "0.74rem" }}>{sub}</span>
+                        <span className={`block ${on ? "text-[#0f172a]/75" : "text-white/65"}`} style={{ fontFamily: INTER, fontSize: "0.74rem" }}>{sub}</span>
                       </button>
                     );
                   })}
@@ -484,7 +491,7 @@ export function DentalRoiPage() {
               <table className="w-full mt-4 tabular-nums lining-nums" style={body("0.86rem", 1.45)}>
                 <caption className="sr-only">Where the projected patients come from</caption>
                 <thead>
-                  <tr className="text-white/55 text-left">
+                  <tr className="text-white/65 text-left">
                     <th scope="col" className="font-normal py-1.5">Source</th>
                     <th scope="col" className="font-normal py-1.5 text-right whitespace-nowrap pl-2">Patients/mo</th>
                     <th scope="col" className="font-normal py-1.5 text-right pl-2">Production</th>
@@ -505,7 +512,7 @@ export function DentalRoiPage() {
                     <td className="text-right py-2 pl-2">{patients(r.adsBookedPatients)}</td>
                     <td className="text-right py-2 pl-2">{usd(d.adsRevenue)}</td>
                   </tr>
-                  <tr className={`border-t border-white/10 ${inputs.rescue ? "" : "text-white/45"}`}>
+                  <tr className={`border-t border-white/10 ${inputs.rescue ? "" : "text-white/65"}`}>
                     <th scope="row" className="font-normal text-left py-2">
                       <label className="inline-flex items-start gap-2.5 cursor-pointer min-h-[28px]" style={{ ...body("0.86rem", 1.45), fontWeight: 400 }}>
                         <input
@@ -514,7 +521,7 @@ export function DentalRoiPage() {
                           onChange={(e) => set("rescue", e.target.checked)}
                           className="mt-0.5 w-[18px] h-[18px] shrink-0 accent-emerald-400"
                         />
-                        <span>Lead Rescue text-back <span className="text-white/55 whitespace-nowrap">(add-on)</span></span>
+                        <span>Lead Rescue text-back <span className="text-white/65 whitespace-nowrap">(add-on)</span></span>
                       </label>
                     </th>
                     <td className="text-right py-2 pl-2 align-top">{patients(r.recoveredCallPatients)}</td>
@@ -692,9 +699,9 @@ export function DentalRoiPage() {
                 Your numbers come with you, so the conversation starts from your practice.
               </p>
               <div className="mt-4 pt-4 border-t border-[#0f172a]/15 flex flex-wrap justify-center gap-x-7 gap-y-1" style={body("0.9rem")}>
-                <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] underline underline-offset-4 font-medium">
-                  Book 15 minutes
-                </a>
+                <Link to={BOOK_PATH} className="inline-flex items-center min-h-[44px] underline underline-offset-4 font-medium">
+                  Book 15 Minutes
+                </Link>
                 <Link to="/dental-marketing#package" className="inline-flex items-center min-h-[44px] underline underline-offset-4">
                   Pricing and terms
                 </Link>

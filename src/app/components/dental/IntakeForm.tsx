@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { track } from "../../track";
 import { CONTACT_EMAIL, INTAKE_ENDPOINT } from "./dentalConfig";
 
 /*
@@ -9,7 +10,8 @@ import { CONTACT_EMAIL, INTAKE_ENDPOINT } from "./dentalConfig";
  *   - "enrollment": Get Started with the package (we confirm fit, then send
  *     the agreement and secure Stripe checkout).
  *   - "assessment": request a written practice growth assessment.
- *   - "roi": send the numbers a practice entered in the /dental-roi calculator.
+ *   - "free-assessment": the short version of the same request, for any business.
+ *   - "roi": send the numbers a practice entered in the /calculator page.
  *
  * Posts JSON to api/dental-intake.js. Spam protection: a hidden honeypot
  * field, a minimum time-on-form, and server-side validation + rate limiting.
@@ -37,7 +39,7 @@ export type IntakeField = {
 export type IntakeExtra = { name: string; label: string; value: string };
 
 type Props = {
-  kind: "enrollment" | "assessment" | "roi";
+  kind: "enrollment" | "assessment" | "free-assessment" | "roi";
   fields: IntakeField[];
   submitLabel: string;
   successTitle: string;
@@ -50,6 +52,7 @@ type Props = {
 const MAILTO_SUBJECT: Record<Props["kind"], [string, string]> = {
   enrollment: ["Complete Dental Growth Package", "enrollment request"],
   assessment: ["Written Practice Growth Assessment", "request"],
+  "free-assessment": ["Free Written Assessment", "request"],
   roi: ["Dental ROI calculator", "my numbers"],
 };
 
@@ -76,9 +79,9 @@ function validate(field: IntakeField, raw: string): string | null {
   return null;
 }
 
-const labelStyle = { fontFamily: "'Inter', sans-serif", fontSize: "0.8rem", fontWeight: 500, letterSpacing: "0.02em" };
+const labelStyle = { fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.8rem", fontWeight: 500, letterSpacing: "0.02em" };
 const inputClass =
-  "w-full bg-white/[0.03] border border-white/15 px-4 py-3 text-white placeholder:text-white/35 transition-colors duration-200 hover:border-white/25 focus:border-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/40 aria-[invalid=true]:border-red-400/70";
+  "w-full bg-white/[0.03] border border-white/15 px-4 py-3 text-white placeholder:text-white/55 transition-colors duration-200 hover:border-white/25 focus:border-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/40 aria-[invalid=true]:border-red-400/70";
 
 export function IntakeForm({ kind, fields, submitLabel, successTitle, successBody, initialValues, extras = [] }: Props) {
   const uid = useId();
@@ -146,6 +149,7 @@ export function IntakeForm({ kind, fields, submitLabel, successTitle, successBod
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (kind === "assessment" || kind === "free-assessment") track("assessment_form_submit");
       setStatus("sent");
     } catch {
       setStatus("fallback");
@@ -163,10 +167,10 @@ export function IntakeForm({ kind, fields, submitLabel, successTitle, successBod
         <div className="w-10 h-10 mb-5 rounded-full border border-blue-400/40 flex items-center justify-center">
           <Check size={18} className="text-blue-300" aria-hidden="true" />
         </div>
-        <p className="text-white mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", fontWeight: 400 }}>
+        <p className="text-white mb-3" style={{ fontFamily: "'Playfair Display', 'Playfair Fallback', serif", fontSize: "1.5rem", fontWeight: 400 }}>
           {successTitle}
         </p>
-        <p className="text-white/65" style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.92rem", lineHeight: 1.75 }}>
+        <p className="text-white/65" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.92rem", lineHeight: 1.75 }}>
           {successBody}
         </p>
       </div>
@@ -195,7 +199,7 @@ export function IntakeForm({ kind, fields, submitLabel, successTitle, successBod
             "aria-invalid": err ? true : undefined,
             "aria-describedby": describedBy,
             className: inputClass,
-            style: { fontFamily: "'Inter', sans-serif", fontSize: "0.92rem", borderRadius: 0 },
+            style: { fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.92rem", borderRadius: 0 },
           } as const;
           return (
             <div key={f.name} className={f.half ? "" : "sm:col-span-2"}>
@@ -204,7 +208,7 @@ export function IntakeForm({ kind, fields, submitLabel, successTitle, successBod
                 {f.required ? (
                   <span className="text-blue-300/80" aria-hidden="true"> *</span>
                 ) : (
-                  <span className="text-white/45 font-normal"> (optional)</span>
+                  <span className="text-white/65 font-normal"> (optional)</span>
                 )}
               </label>
               {f.type === "select" ? (
@@ -246,12 +250,12 @@ export function IntakeForm({ kind, fields, submitLabel, successTitle, successBod
                 />
               )}
               {f.hint && !err ? (
-                <p id={`${id}-hint`} className="text-white/50 mt-2" style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.76rem", lineHeight: 1.6 }}>
+                <p id={`${id}-hint`} className="text-white/65 mt-2" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.76rem", lineHeight: 1.6 }}>
                   {f.hint}
                 </p>
               ) : null}
               {err ? (
-                <p id={`${id}-err`} className="text-red-300 mt-2" style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem" }}>
+                <p id={`${id}-err`} className="text-red-300 mt-2" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.78rem" }}>
                   {err}
                 </p>
               ) : null}
@@ -262,8 +266,8 @@ export function IntakeForm({ kind, fields, submitLabel, successTitle, successBod
 
       <p
         id={`${uid}-privacy`}
-        className="text-white/55 mt-6"
-        style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.76rem", lineHeight: 1.7 }}
+        className="text-white/65 mt-6"
+        style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.76rem", lineHeight: 1.7 }}
       >
         We use these details only to respond to your request and follow up about it. We don&rsquo;t sell
         your information. Please don&rsquo;t include patient names or any health information.{" "}
@@ -279,14 +283,14 @@ export function IntakeForm({ kind, fields, submitLabel, successTitle, successBod
           role="alert"
           className="mt-6 border border-amber-300/30 bg-amber-300/[0.05] p-5 focus:outline-none"
         >
-          <p className="text-white/85 mb-3" style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.88rem", lineHeight: 1.65 }}>
+          <p className="text-white/85 mb-3" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.88rem", lineHeight: 1.65 }}>
             We couldn&rsquo;t send this automatically. Your answers are still here &mdash; you can send them
             to us by email instead.
           </p>
           <a
             href={mailtoHref()}
             className="inline-flex items-center gap-2 text-blue-300 hover:text-blue-200 transition-colors"
-            style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.86rem", fontWeight: 500 }}
+            style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.86rem", fontWeight: 500 }}
           >
             Send by email to {CONTACT_EMAIL}
             <ArrowRight size={15} aria-hidden="true" />
@@ -298,7 +302,7 @@ export function IntakeForm({ kind, fields, submitLabel, successTitle, successBod
         type="submit"
         disabled={status === "sending"}
         className="mt-7 w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-10 py-4 whitespace-nowrap bg-blue-500 text-[#0f172a] font-medium hover:bg-blue-400 disabled:opacity-60 disabled:cursor-wait transition-all duration-300 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f172a]"
-        style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", fontWeight: 500, letterSpacing: "0.05em" }}
+        style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.9rem", fontWeight: 500, letterSpacing: "0.05em" }}
       >
         {status === "sending" ? (
           <>

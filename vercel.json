@@ -1,6 +1,23 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/dental-roi",
+      "destination": "/calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "statusCode": 301
+    },
+    {
+      "source": "/pricing",
+      "destination": "/#pricing",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/a/(.*)",

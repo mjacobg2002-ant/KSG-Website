@@ -1,8 +1,9 @@
+import { Link } from "react-router";
+import { BOOK_PATH } from "../siteConfig";
 import { useEffect, useId, useState } from "react";
 import { ArrowRight, Check, Link2, Printer, Star } from "lucide-react";
 import { LeadGate } from "../components/funnel/LeadGate";
 import { SEOHead, SITE } from "../components/SEOHead";
-import { BOOK_CALL_URL } from "../components/dental/dentalConfig";
 import { CREAM, Eyebrow, GOLD_ON_CREAM, INTER, PLAYFAIR, body, buttonText, cleanText, display, focusScope, ghostButton, goldButton, inputClass, labelClass, labelStyle, useQueryParams } from "../components/funnel/ui";
 
 const PAGE_URL = `${SITE}/map-gap`;
@@ -71,7 +72,7 @@ const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", curren
 function Stars({ rating, dark = false }: { rating: number; dark?: boolean }) {
   return (
     <span className="relative inline-block align-middle" role="img" aria-label={`${rating.toFixed(1)} out of 5 stars`}>
-      <span className={`flex gap-0.5 ${dark ? "text-white/20" : "text-[#0f172a]/15"}`}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={18} fill="currentColor" strokeWidth={0} />)}</span>
+      <span className={`flex gap-0.5 ${dark ? "text-white/65" : "text-[#0f172a]/15"}`}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={18} fill="currentColor" strokeWidth={0} />)}</span>
       <span className="absolute inset-0 flex gap-0.5 overflow-hidden text-[#caa34e]" style={{ width: `${(rating / 5) * 100}%` }}>
         {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={18} fill="currentColor" strokeWidth={0} className="shrink-0" />)}
       </span>
@@ -292,9 +293,9 @@ export function MapGapPage() {
               <strong>Kind Supply Digital</strong> &middot; kindsupplydigital.com &middot; partnerships@kindsupplydigital.com
             </p>
             <div className="no-print flex flex-wrap gap-3">
-              <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 min-h-[52px] px-6 text-white hover:bg-[#1e293b] transition-colors group" style={{ ...buttonText, background: NAVY }}>
-                Book 15 minutes <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </a>
+              <Link to={BOOK_PATH} className="inline-flex items-center gap-3 min-h-[52px] px-6 text-white hover:bg-[#1e293b] transition-colors group" style={{ ...buttonText, background: NAVY }}>
+                Book 15 Minutes <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              </Link>
               <a href={`/audit${s.practice ? `?practice=${encodeURIComponent(s.practice)}` : ""}`} className="inline-flex items-center min-h-[52px] px-5 border border-[#0f172a]/40 hover:border-[#0f172a] transition-colors" style={buttonText}>
                 Scan your website free
               </a>

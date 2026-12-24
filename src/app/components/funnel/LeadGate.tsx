@@ -81,7 +81,7 @@ export function LeadGate({
               {cta}
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </button>
-            <p className="text-white/40 mt-4" style={body("0.76rem", 1.5)}>
+            <p className="text-white/65 mt-4" style={body("0.76rem", 1.5)}>
               We use this to send you your results and follow up about them. No spam, and you can opt out anytime.
             </p>
           </form>

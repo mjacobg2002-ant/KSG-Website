@@ -4,7 +4,7 @@
  * Every pricing and terms statement on /dental-marketing must match the
  * general agreement published at AGREEMENT_PATH (Agreement Version:
  * November 16, 2026). If the agreement changes, update this file and re-check
- * the FAQ in DentalMarketingPage.tsx against the new text.
+ * dentalFaq.ts and homeFaq.ts against the new text.
  */
 
 /** General agreement and acceptance-gated Stripe checkout for dental enrollment. */
@@ -27,6 +27,19 @@ export const PACKAGE = {
   total: 2000 * 6,
   hostingOnlyMonthly: 99, // §3.2
   websiteFilesPurchase: 4500, // §8.4
+};
+
+/**
+ * New Year Intro: the $800 offer in current outreach. Terms mirror the Dental
+ * Growth Program agreement (version DGP-2026-12) at /a/u2hikkstyll3nt/index:
+ * 10-page website, three payments, no automatic renewal, no guarantee (§3.7).
+ */
+export const INTRO = {
+  name: "New Year Intro",
+  monthly: 800,
+  months: 3,
+  spots: 15,
+  pages: 10,
 };
 
 /** First-month new-patient guarantee: Agreement §17. Keep in step with the agreement text. */

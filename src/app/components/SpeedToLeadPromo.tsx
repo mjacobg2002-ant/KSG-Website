@@ -2,8 +2,8 @@ import { Link, useNavigate } from "react-router";
 import { ArrowRight, Check, ShoppingCart } from "lucide-react";
 import { PRODUCTS, addToCart, useCart } from "./cart";
 
-const INTER = "'Inter', sans-serif";
-const PLAYFAIR = "'Playfair Display', serif";
+const INTER = "'Inter', 'Inter Fallback', sans-serif";
+const PLAYFAIR = "'Playfair Display', 'Playfair Fallback', serif";
 const product = PRODUCTS["speed-to-lead"];
 
 const POINTS = ["Text-back within seconds, day or night", "Automated follow-up on every lead", "One pipeline you can check from your phone", "Set up for you on a setup meeting"];
@@ -57,9 +57,9 @@ export function SpeedToLeadPromo({ id = "speed-to-lead" }: { id?: string }) {
           <div className="p-6 sm:p-10 border-t lg:border-t-0 lg:border-l border-blue-400/20 flex flex-col justify-center">
             <p className="flex items-baseline gap-2">
               <span className="text-white" style={{ fontFamily: PLAYFAIR, fontSize: "3.2rem", lineHeight: 1 }}>${product.monthly}</span>
-              <span className="text-white/55" style={{ fontFamily: INTER, fontSize: "1rem" }}>/ month</span>
+              <span className="text-white/65" style={{ fontFamily: INTER, fontSize: "1rem" }}>/ month</span>
             </p>
-            <p className="text-white/50 mt-2 mb-6" style={{ fontFamily: INTER, fontSize: "0.88rem" }}>Billed monthly. Secure checkout by Stripe.</p>
+            <p className="text-white/65 mt-2 mb-6" style={{ fontFamily: INTER, fontSize: "0.88rem" }}>Billed monthly. Secure checkout by Stripe.</p>
             <AddToCartButton className="w-full" />
             <Link
               to={product.path}

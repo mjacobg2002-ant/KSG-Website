@@ -1,5 +1,5 @@
 /*
- * Range inputs for the dental ROI calculator (/dental-roi and its preview card).
+ * Range inputs for the dental ROI calculator (/calculator and its preview card).
  * --fill is set inline to the slider's position so the track shows progress in
  * WebKit; Firefox uses ::-moz-range-progress.
  */

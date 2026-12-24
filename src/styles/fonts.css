@@ -1,1 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+/*
+ * Inter and Playfair Display (the site's existing families), self-hosted as
+ * latin variable fonts so text no longer waits on a chained request to
+ * fonts.googleapis.com. SIL Open Font License; see ATTRIBUTIONS.md.
+ * The Inter and Playfair files are preloaded in SEOHead.tsx.
+ */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../app/assets/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../app/assets/fonts/playfair-display-latin.woff2') format('woff2');
+}
+
+/*
+ * Fallbacks scaled to the web fonts' metrics, so text keeps its line breaks and
+ * height when the real font arrives (no layout shift, earlier largest paint).
+ */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+@font-face {
+  font-family: 'Playfair Fallback';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Noto Serif');
+  ascent-override: 97.25%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 111.26%;
+}

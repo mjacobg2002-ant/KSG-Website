@@ -13,7 +13,7 @@ export function SpeedToLeadWelcomePage() {
   return (
     <div className={focusScope}>
       <SEOHead
-        title="You're In — Speed to Lead System | Kind Supply Digital"
+        title="You're In: Speed to Lead System | Kind Supply Digital"
         description="Thanks for signing up for the Speed to Lead System."
         canonical={`${SITE}/speed-to-lead/welcome`}
         noIndex
@@ -35,7 +35,7 @@ export function SpeedToLeadWelcomePage() {
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </a>
           </div>
-          <p className="text-white/45 mt-8" style={body("0.88rem")}>
+          <p className="text-white/65 mt-8" style={body("0.88rem")}>
             Questions in the meantime? Email <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 text-white/70 hover:text-white">{CONTACT_EMAIL}</a>.
           </p>
         </div>

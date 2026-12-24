@@ -40,8 +40,8 @@ export function ProcessPage() {
   return (
     <div>
       <SEOHead
-        title="Our Process — From Audit Call to Live System | Kind Supply Digital"
-        description="Our proven process for building client-acquisition websites and lead rescue CRM systems: Discovery, Architecture, Design, Development, Launch, and Growth Support — for home services, behavioral health, legal, and dental businesses."
+        title="Our Process, Step by Step | Kind Supply Digital"
+        description="How we build websites and lead systems, step by step: discovery, architecture, design, development, launch, and the ongoing support that follows each launch."
         keywords="web design process, CRM setup process, missed call text back setup, local service business marketing process, website build methodology"
         canonical="https://www.kindsupplydigital.com/process"
         structuredData={{
@@ -61,7 +61,7 @@ export function ProcessPage() {
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <AnimatedSection>
             <p
-              className="text-blue-300/30 uppercase tracking-[0.3em] mb-6"
+              className="text-blue-300/80 uppercase tracking-[0.3em] mb-6"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
             >
               Methodology
@@ -78,7 +78,7 @@ export function ProcessPage() {
               Our Process
             </h1>
             <p
-              className="text-white/40 max-w-2xl"
+              className="text-white/65 max-w-2xl"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", lineHeight: "1.8" }}
             >
               A proven methodology refined through years of delivering
@@ -118,7 +118,7 @@ export function ProcessPage() {
                     {step.title}
                   </h2>
                   <p
-                    className="text-white/30 group-hover:text-white/45 transition-colors duration-500 max-w-2xl"
+                    className="text-white/65 group-hover:text-white/45 transition-colors duration-500 max-w-2xl"
                     style={{ fontFamily: "'Inter', sans-serif", fontSize: "1rem", lineHeight: "1.9" }}
                   >
                     {step.desc}
@@ -145,7 +145,7 @@ export function ProcessPage() {
               Ready to Begin?
             </h2>
             <p
-              className="text-white/35 mb-12"
+              className="text-white/65 mb-12"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", lineHeight: "1.8" }}
             >
               Start with a consultation to explore how our process works for your project.

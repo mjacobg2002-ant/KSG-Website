@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { BOOK_PATH } from "../../siteConfig";
 import { ArrowRight } from "lucide-react";
 import { IntakeForm, type IntakeField } from "./IntakeForm";
-import { BOOK_CALL_URL, GUARANTEE, usd } from "./dentalConfig";
+import { GUARANTEE, usd } from "./dentalConfig";
 import {
   ROI_CONTACT_SOURCE,
   ROI_PATH,
@@ -14,8 +15,8 @@ import {
   type RoiInputs,
 } from "./roiMath";
 
-const INTER = "'Inter', sans-serif";
-const PLAYFAIR = "'Playfair Display', serif";
+const INTER = "'Inter', 'Inter Fallback', sans-serif";
+const PLAYFAIR = "'Playfair Display', 'Playfair Fallback', serif";
 
 const fields: IntakeField[] = [
   { name: "practiceName", label: "Practice name", type: "text", required: true, autoComplete: "organization" },
@@ -85,10 +86,10 @@ export function RoiHandoff() {
             <Link to={`${ROI_PATH}?${roiQuery(inputs, practice).toString()}`} className="inline-flex items-center min-h-[44px] text-white/70 hover:text-white underline underline-offset-4">
               Change these numbers
             </Link>
-            <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[44px] text-blue-300 hover:text-blue-200 underline underline-offset-4">
-              Or book 15 minutes
+            <Link to={BOOK_PATH} className="inline-flex items-center gap-2 min-h-[44px] text-blue-300 hover:text-blue-200 underline underline-offset-4">
+              Or Book 15 Minutes
               <ArrowRight size={14} aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </div>
         <div className="lg:col-span-7">

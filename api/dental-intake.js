@@ -3,7 +3,8 @@
 // Receives the two forms on /dental-marketing and the calculator hand-off on /contact:
 //   kind "enrollment"  -> request to enroll in the Complete Dental Growth Package
 //   kind "assessment"  -> request for a written practice growth assessment
-//   kind "roi"         -> numbers a practice entered in the /dental-roi calculator
+//   kind "free-assessment" -> the short assessment request on /free-assessment and /dental-marketing
+//   kind "roi"         -> numbers a practice entered in the /calculator page
 //
 // Delivery (configure at least one in Vercel → Project → Settings → Environment
 // Variables; until then this returns 503 and the page offers a pre-filled
@@ -64,6 +65,18 @@ const SCHEMAS = {
         ],
       },
     },
+  },
+};
+
+SCHEMAS["free-assessment"] = {
+  label: "Free written assessment request",
+  source: "kindsupplydigital.com/free-assessment",
+  fields: {
+    contactName: { label: "Contact name", required: true, max: 120 },
+    practiceName: { label: "Practice or business name", required: true, max: 160 },
+    website: { label: "Website", required: true, max: 200 },
+    email: { label: "Business email", required: true, max: 200, email: true },
+    notes: { label: "Notes", max: 800 },
   },
 };
 

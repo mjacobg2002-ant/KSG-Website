@@ -16,15 +16,15 @@ export function ServiceArea() {
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
           <p
-            className="text-blue-300/30 uppercase tracking-[0.3em] mb-4"
-            style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
+            className="text-blue-300/80 uppercase tracking-[0.3em] mb-4"
+            style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
           >
             Nationwide Digital Marketing
           </p>
           <h2
             className="text-white mb-6"
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Playfair Display', 'Playfair Fallback', serif",
               fontSize: "clamp(2rem, 4vw, 3.2rem)",
               fontWeight: 400,
               lineHeight: 1.2,
@@ -33,8 +33,8 @@ export function ServiceArea() {
             Built for Businesses Across the United States.
           </h2>
           <p
-            className="text-white/40 mb-20 max-w-2xl"
-            style={{ fontFamily: "'Inter', sans-serif", fontSize: "1rem", lineHeight: 1.8 }}
+            className="text-white/65 mb-20 max-w-2xl"
+            style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "1rem", lineHeight: 1.8 }}
           >
             We help service businesses get found and convert more customers &mdash; anywhere
             in the country. Fully remote, we bring the same conversion websites, local SEO,
@@ -53,13 +53,13 @@ export function ServiceArea() {
                 />
                 <h3
                   className="text-white mb-2"
-                  style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", fontWeight: 500 }}
+                  style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "1.05rem", fontWeight: 500 }}
                 >
                   {a.city}
                 </h3>
                 <p
-                  className="text-white/40"
-                  style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.85rem", lineHeight: 1.6 }}
+                  className="text-white/65"
+                  style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.85rem", lineHeight: 1.6 }}
                 >
                   {a.note}
                 </p>

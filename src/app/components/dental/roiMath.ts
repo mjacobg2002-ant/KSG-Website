@@ -1,7 +1,7 @@
 /*
  * Dental Patient Leak & ROI Calculator: constants, formulas, URL parameters.
  *
- * Every number shown on /dental-roi comes from compute() below. The constants
+ * Every number shown on /calculator comes from compute() below. The constants
  * are listed, with their source or "planning assumption" label, in the
  * methodology drawer on the page (ROI_METHOD in DentalRoiPage.tsx). If a
  * constant changes here, update that table in the same commit.
@@ -51,15 +51,17 @@ export type RoiInputs = {
 
 type Range = { min: number; max: number; step: number; def: number };
 
+// Starting values are deliberately conservative (300 visitors, 2% booking rate,
+// $1,000 first-year value). Do not raise them to make the leak look larger.
 export const LIMITS: Record<"missed" | "visitors" | "cvr" | "adspend", Range> & {
   value: Record<Basis, Range>;
 } = {
   missed: { min: 2, max: 50, step: 1, def: 8 },
-  visitors: { min: 100, max: 5000, step: 50, def: 600 },
-  cvr: { min: 0.5, max: 6, step: 0.1, def: 1.5 },
+  visitors: { min: 100, max: 5000, step: 50, def: 300 },
+  cvr: { min: 0.5, max: 6, step: 0.1, def: 2 },
   adspend: { min: 1000, max: 5000, step: 100, def: 1500 },
   value: {
-    first: { min: 500, max: 3500, step: 50, def: 1200 },
+    first: { min: 500, max: 3500, step: 50, def: 1000 },
     ltv: { min: 2000, max: 12000, step: 100, def: 4800 },
   },
 };
@@ -209,7 +211,7 @@ export function cleanPractice(raw: string | null): string {
 }
 
 /**
- * ?practice=Practice+Name&missed=12&visitors=600&cvr=1.5&value=1200&adspend=1500
+ * ?practice=Practice+Name&missed=12&visitors=300&cvr=2&value=1000&adspend=1500
  * Optional: basis=first|ltv (inferred from value when omitted), rescue=0|1.
  * Anything missing or unreadable falls back to the default; anything out of
  * range is pulled to the nearest allowed value.
@@ -251,7 +253,7 @@ export function roiQuery(inputs: RoiInputs, practice = ""): URLSearchParams {
   return q;
 }
 
-export const ROI_PATH = "/dental-roi";
+export const ROI_PATH = "/calculator";
 export const ROI_CONTACT_SOURCE = "dental-roi";
 
 /** Where the main button sends people: /contact, carrying inputs and results. */

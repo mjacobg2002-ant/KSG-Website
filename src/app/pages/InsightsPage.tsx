@@ -8,8 +8,8 @@ export function InsightsPage() {
   return (
     <div>
       <SEOHead
-        title="Healthcare Digital Marketing Insights & Strategy Blog | Kind Supply Digital"
-        description="Expert insights on behavioral health website design, mental health clinic SEO, patient acquisition strategies, treatment center marketing, and healthcare digital growth. Actionable strategies for behavioral health providers."
+        title="Healthcare Marketing Insights | Kind Supply Digital"
+        description="Practical articles on behavioral health website design, clinic SEO, patient acquisition, and treatment center marketing, written for healthcare providers."
         keywords="healthcare digital marketing blog, mental health clinic SEO tips, treatment center website strategies, healthcare website design insights, patient acquisition strategies, behavioral health marketing tips, HIPAA website best practices"
         canonical="https://www.kindsupplydigital.com/insights"
         structuredData={{
@@ -35,7 +35,7 @@ export function InsightsPage() {
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <AnimatedSection>
             <p
-              className="text-blue-300/30 uppercase tracking-[0.3em] mb-6"
+              className="text-blue-300/80 uppercase tracking-[0.3em] mb-6"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
             >
               Insights
@@ -52,7 +52,7 @@ export function InsightsPage() {
               Digital Strategy Insights
             </h1>
             <p
-              className="text-white/35 max-w-2xl"
+              className="text-white/65 max-w-2xl"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", lineHeight: "1.8" }}
             >
               Thought leadership and strategic perspectives on healthcare digital
@@ -72,7 +72,7 @@ export function InsightsPage() {
                   <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-12">
                     <div className="flex items-center gap-4 shrink-0 lg:w-40">
                       <span
-                        className="text-white/15 group-hover:text-white/30 transition-colors duration-500"
+                        className="text-white/65 group-hover:text-white/80 transition-colors duration-500"
                         style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem" }}
                       >
                         {article.date}
@@ -80,7 +80,7 @@ export function InsightsPage() {
                     </div>
                     <div className="flex-1">
                       <span
-                        className="text-white/20 group-hover:text-blue-300/40 uppercase tracking-[0.15em] mb-3 block transition-colors duration-500"
+                        className="text-white/65 group-hover:text-blue-300 uppercase tracking-[0.15em] mb-3 block transition-colors duration-500"
                         style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.65rem", fontWeight: 600 }}
                       >
                         {article.category}
@@ -97,12 +97,12 @@ export function InsightsPage() {
                         {article.title}
                       </h2>
                       <p
-                        className="text-white/25 group-hover:text-white/40 transition-colors duration-500 mb-4 max-w-2xl"
+                        className="text-white/65 group-hover:text-white/80 transition-colors duration-500 mb-4 max-w-2xl"
                         style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", lineHeight: "1.7" }}
                       >
                         {article.excerpt}
                       </p>
-                      <div className="flex items-center gap-3 text-white/15 group-hover:text-white/30 transition-colors duration-500">
+                      <div className="flex items-center gap-3 text-white/65 group-hover:text-white/80 transition-colors duration-500">
                         <div className="flex items-center gap-1">
                           <Clock size={13} />
                           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.75rem" }}>
@@ -110,7 +110,7 @@ export function InsightsPage() {
                           </span>
                         </div>
                         <span
-                          className="text-blue-300/0 group-hover:text-blue-300/60 transition-colors duration-500 flex items-center gap-1"
+                          className="text-blue-300/90 group-hover:text-blue-300 transition-colors duration-500 flex items-center gap-1"
                           style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.75rem", fontWeight: 500 }}
                         >
                           Read Article
@@ -120,7 +120,7 @@ export function InsightsPage() {
                     </div>
                     <ArrowRight
                       size={18}
-                      className="text-white/10 group-hover:text-white/40 group-hover:translate-x-1 transition-all duration-500 shrink-0 hidden lg:block mt-10"
+                      className="text-white/50 group-hover:text-white/80 group-hover:translate-x-1 transition-all duration-500 shrink-0 hidden lg:block mt-10"
                     />
                   </div>
                 </article>
@@ -145,7 +145,7 @@ export function InsightsPage() {
               Have a Project in Mind?
             </h2>
             <p
-              className="text-white/35 mb-12"
+              className="text-white/65 mb-12"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", lineHeight: "1.8" }}
             >
               Let's turn your digital vision into reality.

@@ -1,8 +1,10 @@
+import { Link } from "react-router";
+import { BOOK_PATH } from "../siteConfig";
 import { Check, Lock } from "lucide-react";
 import { AddToCartButton } from "../components/SpeedToLeadPromo";
 import { SEOHead, SITE } from "../components/SEOHead";
 import { SPEED_TO_LEAD } from "../components/speedToLeadConfig";
-import { BOOK_CALL_URL, CONTACT_EMAIL } from "../components/dental/dentalConfig";
+import { CONTACT_EMAIL } from "../components/dental/dentalConfig";
 import { Eyebrow, body, buttonText, display, focusScope, ghostButton } from "../components/funnel/ui";
 
 const PAGE_URL = `${SITE}/speed-to-lead`;
@@ -28,9 +30,9 @@ function CheckoutCard() {
       <p className="text-white" style={{ ...body("1.05rem", 1.4), fontWeight: 600 }}>{SPEED_TO_LEAD.name}</p>
       <p className="mt-3 flex items-baseline gap-2">
         <span className="text-white" style={display("3rem")}>${SPEED_TO_LEAD.monthly}</span>
-        <span className="text-white/55" style={body("1rem")}>/ month</span>
+        <span className="text-white/65" style={body("1rem")}>/ month</span>
       </p>
-      <p className="text-white/55 mt-1" style={body("0.9rem")}>Billed monthly through Stripe.</p>
+      <p className="text-white/65 mt-1" style={body("0.9rem")}>Billed monthly through Stripe.</p>
 
       <p className="text-white/80 mt-6 mb-3" style={{ ...body("0.9rem"), fontWeight: 600 }}>To finish setup, checkout asks for:</p>
       <ul className="flex flex-col gap-2.5 mb-7">
@@ -46,7 +48,7 @@ function CheckoutCard() {
       <a href={SPEED_TO_LEAD.checkoutUrl} className="flex items-center justify-center min-h-[44px] mt-2 text-white/70 hover:text-white underline underline-offset-4 transition-colors" style={body("0.88rem")}>
         Skip the cart, buy now
       </a>
-      <p className="flex items-center justify-center gap-2 text-white/45 mt-2" style={body("0.82rem")}>
+      <p className="flex items-center justify-center gap-2 text-white/65 mt-2" style={body("0.82rem")}>
         <Lock size={13} aria-hidden="true" /> Secure checkout by Stripe
       </p>
     </div>
@@ -58,7 +60,7 @@ export function SpeedToLeadPage() {
     <div className={focusScope}>
       <SEOHead
         title="Speed to Lead System | Kind Supply Digital"
-        description="Every new inquiry and missed call gets a text back within seconds, automated follow-up, and one pipeline for every lead. $497 a month, set up for you."
+        description="Every inquiry and missed call gets a text back within seconds, automated follow-up, and a place in one pipeline. $497 a month, and we set it all up for you."
         canonical={PAGE_URL}
       />
 
@@ -107,9 +109,9 @@ export function SpeedToLeadPage() {
           <div id="buy" className="order-1 lg:order-2 flex flex-col gap-5 lg:sticky lg:top-24 scroll-mt-24">
             <CheckoutCard />
             <div className="flex flex-col sm:flex-row gap-3">
-              <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className={`${ghostButton} flex-1`} style={buttonText}>Questions? Book 15 minutes</a>
+              <Link to={BOOK_PATH} className={`${ghostButton} flex-1`} style={buttonText}>Questions? Book 15 Minutes</Link>
             </div>
-            <p className="text-white/45" style={body("0.84rem")}>
+            <p className="text-white/65" style={body("0.84rem")}>
               Or email <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 text-white/70 hover:text-white">{CONTACT_EMAIL}</a>.
             </p>
           </div>
@@ -120,7 +122,7 @@ export function SpeedToLeadPage() {
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0a1120]/95 backdrop-blur-xl border-t border-white/10 px-4 py-3 flex items-center gap-3" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
         <p className="text-white shrink-0" style={body("1rem", 1.2)}>
           <span style={{ fontWeight: 600 }}>${SPEED_TO_LEAD.monthly}</span>
-          <span className="block text-white/50" style={body("0.75rem", 1.2)}>per month</span>
+          <span className="block text-white/65" style={body("0.75rem", 1.2)}>per month</span>
         </p>
         <AddToCartButton className="flex-1 min-h-[48px]" />
       </div>

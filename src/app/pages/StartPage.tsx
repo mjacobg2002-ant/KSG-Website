@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { BOOK_PATH } from "../siteConfig";
 import { ArrowRight, Check } from "lucide-react";
 import { SEOHead, SITE } from "../components/SEOHead";
-import { AGREEMENT_PATH, BOOK_CALL_URL, GUARANTEE, PACKAGE, usd } from "../components/dental/dentalConfig";
+import { AGREEMENT_PATH, GUARANTEE, PACKAGE, usd } from "../components/dental/dentalConfig";
 import { SLOTS_PER_ZIP, TerritoryChecker } from "../components/funnel/TerritoryChecker";
 import { Eyebrow, body, buttonText, cleanText, display, focusScope, ghostButton, goldButton, useQueryParams } from "../components/funnel/ui";
 
@@ -30,7 +31,7 @@ export function StartPage() {
     <div className={focusScope}>
       <SEOHead
         title="Start Your Dental Growth Package | Kind Supply Digital"
-        description={`Check that your ZIP code is open, then enroll in the ${PACKAGE.name}: a new website, local SEO and Google Ads management for one dental location.`}
+        description="Check that your ZIP code is open, then enroll in the Complete Dental Growth Package: a new website, local SEO, and Google Ads for one dental location."
         canonical={PAGE_URL}
       />
       <section className="border-b border-white/10 bg-[radial-gradient(ellipse_at_top_right,#1c2940,transparent_64%)]" aria-labelledby="start-title">
@@ -72,13 +73,13 @@ export function StartPage() {
                 ))}
               </ul>
               <div className="flex flex-col sm:flex-row gap-3">
-                <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className={goldButton} style={buttonText}>
-                  Book 15 minutes
+                <Link to={BOOK_PATH} className={goldButton} style={buttonText}>
+                  Book 15 Minutes
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                </a>
+                </Link>
                 <a href={AGREEMENT_PATH} className={ghostButton} style={buttonText}>Review the agreement &amp; check out</a>
               </div>
-              <p className="text-white/45 mt-5" style={body("0.84rem")}>
+              <p className="text-white/65 mt-5" style={body("0.84rem")}>
                 Not sure yet? <Link to="/dental-marketing" className="underline underline-offset-4 text-white/70 hover:text-white">See everything in the package</Link> or <Link to="/audit" className="underline underline-offset-4 text-white/70 hover:text-white">scan your current site</Link>.
               </p>
             </div>

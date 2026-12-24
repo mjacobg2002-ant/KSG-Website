@@ -1,6 +1,9 @@
 export interface Article {
   slug: string;
   title: string;
+  /** <title> (60 characters or fewer) and meta description (140-160). */
+  seoTitle: string;
+  seoDescription: string;
   excerpt: string;
   category: string;
   readTime: string;
@@ -20,6 +23,8 @@ export const articles: Article[] = [
   {
     slug: "strategic-website-architecture-healthcare-seo",
     title: "How Strategic Website Architecture Improves Healthcare SEO",
+    seoTitle: "Healthcare SEO & Site Architecture | Kind Supply Digital",
+    seoDescription: "Learn how clear information architecture and page structure improve search visibility for mental health clinics and treatment centers, with practical steps.",
     excerpt:
       "Learn how thoughtful information architecture and page structure can dramatically improve search visibility for mental health clinics and treatment centers.",
     category: "Healthcare SEO",
@@ -73,6 +78,8 @@ export const articles: Article[] = [
   {
     slug: "website-redesign-strategies-healthcare",
     title: "Website Redesign Strategies for Healthcare Organizations",
+    seoTitle: "Healthcare Website Redesign Guide | Kind Supply Digital",
+    seoDescription: "A guide to planning and running a healthcare website redesign that builds patient trust, improves referrals, and supports your organization as it grows.",
     excerpt:
       "A comprehensive guide to planning and executing a website redesign that builds patient trust, improves referrals, and supports organizational growth.",
     category: "Strategy",
@@ -133,6 +140,8 @@ export const articles: Article[] = [
   {
     slug: "high-performance-websites-patient-acquisition",
     title: "Why High-Performance Websites Drive Patient Acquisition",
+    seoTitle: "Website Speed & Patient Inquiries | Kind Supply Digital",
+    seoDescription: "How website performance affects patient inquiries, and what to optimize first so your clinic's site loads quickly and makes it easy for people to reach you.",
     excerpt:
       "The direct correlation between website performance and patient inquiries, and how to optimize your clinic's digital platform for maximum impact.",
     category: "Performance",
@@ -186,6 +195,8 @@ export const articles: Article[] = [
   {
     slug: "patient-centered-ux-design-behavioral-health",
     title: "Patient-Centered UX Design for Behavioral Health Websites",
+    seoTitle: "Behavioral Health UX Design | Kind Supply Digital",
+    seoDescription: "How user experience design shapes patient engagement on behavioral health websites, and the principles that help more visitors take the next step toward care.",
     excerpt:
       "How user experience design directly impacts patient engagement, and the key principles that separate high-converting healthcare websites from the rest.",
     category: "UX Design",
@@ -246,6 +257,8 @@ export const articles: Article[] = [
   {
     slug: "digital-infrastructure-treatment-centers",
     title: "Building Digital Infrastructure for Treatment Centers",
+    seoTitle: "Treatment Center Digital Strategy | Kind Supply Digital",
+    seoDescription: "Why scalable website and technology architecture matters for substance abuse and mental health facilities that are planning for steady, long-term growth.",
     excerpt:
       "Why investing in scalable technology architecture is critical for substance abuse and mental health facilities planning long-term growth.",
     category: "Technology",
@@ -299,6 +312,8 @@ export const articles: Article[] = [
   {
     slug: "roi-premium-web-development-healthcare",
     title: "The ROI of Premium Web Development for Healthcare",
+    seoTitle: "Healthcare Web Development ROI | Kind Supply Digital",
+    seoDescription: "How to think about the return on a custom healthcare website compared with a generic template, and what to measure before and after you invest in one.",
     excerpt:
       "Understanding the true return on investment when partnering with a healthcare-focused digital agency versus using generic template solutions.",
     category: "Business",

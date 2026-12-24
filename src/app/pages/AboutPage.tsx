@@ -22,8 +22,8 @@ export function AboutPage() {
   return (
     <div>
       <SEOHead
-        title="About Kind Supply Digital | Growth Systems for Local Service Businesses"
-        description="Kind Supply Digital builds client-acquisition websites, lead rescue CRM systems, and growth marketing for home services, behavioral health, legal, and dental businesses across the United States."
+        title="About Us | Kind Supply Digital"
+        description="Kind Supply Digital builds websites, local search, Google Ads, and missed-call systems for dental practices and other local businesses across the United States."
         keywords="about Kind Supply Digital, service business marketing agency, home services marketing, behavioral health marketing, law firm marketing, dental marketing, nationwide digital agency"
         canonical="https://www.kindsupplydigital.com/about"
         structuredData={{
@@ -43,7 +43,7 @@ export function AboutPage() {
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <AnimatedSection>
             <p
-              className="text-blue-300/30 uppercase tracking-[0.3em] mb-6"
+              className="text-blue-300/80 uppercase tracking-[0.3em] mb-6"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
             >
               About Us
@@ -70,7 +70,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
             <AnimatedSection>
               <p
-                className="text-blue-300/30 uppercase tracking-[0.3em] mb-6"
+                className="text-blue-300/80 uppercase tracking-[0.3em] mb-6"
                 style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
               >
                 Our Story
@@ -87,7 +87,7 @@ export function AboutPage() {
                 Because the people doing this work deserve a partner who understands it.
               </p>
               <p
-                className="text-white/50 mb-8"
+                className="text-white/65 mb-8"
                 style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", lineHeight: "2" }}
               >
                 Kind Supply Digital built its name helping behavioral health providers and treatment
@@ -98,7 +98,7 @@ export function AboutPage() {
                 because too many great providers are invisible online.
               </p>
               <p
-                className="text-white/40"
+                className="text-white/65"
                 style={{ fontFamily: "'Inter', sans-serif", fontSize: "1rem", lineHeight: "2" }}
               >
                 We bring the same level of strategy, design, and technical execution you'd expect
@@ -107,7 +107,7 @@ export function AboutPage() {
             </AnimatedSection>
             <AnimatedSection delay={0.2}>
               <p
-                className="text-blue-300/30 uppercase tracking-[0.3em] mb-6"
+                className="text-blue-300/80 uppercase tracking-[0.3em] mb-6"
                 style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
               >
                 What Makes Us Different
@@ -120,15 +120,15 @@ export function AboutPage() {
                         size={18}
                         className="text-blue-400/50 mt-0.5 shrink-0 group-hover:text-blue-400 transition-colors"
                       />
-                      <h3
+                      <h2
                         className="text-white/80"
                         style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", fontWeight: 500 }}
                       >
                         {item.title}
-                      </h3>
+                      </h2>
                     </div>
                     <p
-                      className="text-white/40 pl-[30px]"
+                      className="text-white/65 pl-[30px]"
                       style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", lineHeight: "1.7" }}
                     >
                       {item.desc}
@@ -146,7 +146,7 @@ export function AboutPage() {
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <AnimatedSection>
             <p
-              className="text-blue-300/30 uppercase tracking-[0.3em] mb-4"
+              className="text-blue-300/80 uppercase tracking-[0.3em] mb-4"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 500 }}
             >
               Foundation
@@ -163,7 +163,7 @@ export function AboutPage() {
               Our Values
             </h2>
             <p
-              className="text-white/50 max-w-3xl"
+              className="text-white/65 max-w-3xl"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.1rem", lineHeight: "2" }}
             >
               We believe in doing work that serves people well. That means being honest about what
@@ -189,7 +189,7 @@ export function AboutPage() {
               Ready to Work Together?
             </h2>
             <p
-              className="text-white/40 mb-12"
+              className="text-white/65 mb-12"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", lineHeight: "1.8" }}
             >
               Let's discuss how we can elevate your organization's digital presence.

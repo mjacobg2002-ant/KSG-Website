@@ -6,7 +6,7 @@ export function TermsPage() {
     <>
       <SEOHead
         title="Terms of Service | Kind Supply Digital"
-        description="The terms governing use of the Kind Supply Digital website and the web design, SEO, advertising, and lead system services we provide."
+        description="The terms that govern use of the Kind Supply Digital website and the web design, SEO, advertising, and lead system services that we provide to our clients."
         canonical="https://www.kindsupplydigital.com/terms"
       />
 

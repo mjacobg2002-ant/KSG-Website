@@ -1,0 +1,63 @@
+/* Ambient motion: gold glow, marquee, sheen. All of it stops for reduced motion. */
+@keyframes ks-glow-a {
+  from { transform: translate3d(-12%, -6%, 0) scale(1); }
+  to { transform: translate3d(22%, 12%, 0) scale(1.25); }
+}
+@keyframes ks-glow-b {
+  from { transform: translate3d(14%, 10%, 0) scale(1.2); }
+  to { transform: translate3d(-20%, -12%, 0) scale(1); }
+}
+.ks-glow {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(202, 163, 78, 0.2) 0%, rgba(202, 163, 78, 0.07) 38%, transparent 68%);
+}
+.ks-glow-a { top: -22vmax; left: -8vmax; }
+.ks-glow-a.ks-live { animation: ks-glow-a 14s ease-in-out infinite alternate; }
+.ks-glow-b { bottom: -28vmax; right: -10vmax; }
+.ks-glow-b.ks-live { animation: ks-glow-b 18s ease-in-out infinite alternate; }
+
+.ks-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
+}
+
+@keyframes ks-marquee { to { transform: translate3d(-50%, 0, 0); } }
+.ks-marquee { display: flex; width: max-content; animation: ks-marquee 46s linear infinite; }
+.ks-marquee-view { overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+.ks-marquee-view:hover .ks-marquee { animation-play-state: paused; }
+
+/* Cards: a gold edge draws across the top and a soft light rises on hover. */
+.ks-card { position: relative; overflow: hidden; transition: background-color 0.5s, transform 0.5s, border-color 0.5s; }
+.ks-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, #caa34e, #e8d4a1);
+  transform: scaleX(0.14);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ks-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -70% -20%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(202, 163, 78, 0.18), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+.ks-card:hover::before { transform: scaleX(1); }
+.ks-card:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-glow.ks-live, .ks-marquee { animation: none; }
+  .ks-card, .ks-card::before, .ks-card::after { transition: none; }
+}

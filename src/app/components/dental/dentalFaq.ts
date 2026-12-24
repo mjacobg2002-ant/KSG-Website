@@ -1,4 +1,4 @@
-import { GUARANTEE, PACKAGE, usd } from "./dentalConfig";
+import { GUARANTEE, INTRO, PACKAGE, usd } from "./dentalConfig";
 
 /*
  * FAQ for /dental-marketing. Each answer paraphrases the general agreement
@@ -9,6 +9,13 @@ import { GUARANTEE, PACKAGE, usd } from "./dentalConfig";
 export type Faq = { q: string; a: string[]; ref?: string };
 
 export const dentalFaqs: Faq[] = [
+  {
+    q: `What is the ${usd(INTRO.monthly)}/month New Year Intro?`,
+    a: [
+      `A separate ${INTRO.months}-month program for the first ${INTRO.spots} practices: a new website of up to ${INTRO.pages} pages, SEO management, and Google Ads management for one location. It is ${INTRO.months} payments of ${usd(INTRO.monthly)}, ${usd(INTRO.monthly * INTRO.months)} in total, with ad spend paid directly to Google.`,
+      "It ends after the third payment and does not renew automatically. It has its own agreement, a three-month commitment, and no new-patient guarantee. The rest of the answers below are about the six-month package.",
+    ],
+  },
   {
     q: "What does $2,000/month include?",
     a: [

@@ -20,8 +20,8 @@ export function InsightArticlePage() {
   return (
     <div>
       <SEOHead
-        title={`${article.title} | Kind Supply Digital`}
-        description={article.excerpt}
+        title={article.seoTitle}
+        description={article.seoDescription}
         keywords={`${article.category.toLowerCase()}, behavioral health marketing, healthcare digital marketing, ${article.title.toLowerCase().split(" ").slice(0, 5).join(", ")}`}
         canonical={`${SITE}/insights/${article.slug}`}
         ogType="article"
@@ -78,7 +78,7 @@ export function InsightArticlePage() {
           <AnimatedSection>
             <Link
               to="/insights"
-              className="inline-flex items-center gap-2 text-blue-300/40 hover:text-blue-300/80 transition-colors mb-10 group"
+              className="inline-flex items-center min-h-[44px] gap-2 text-blue-300/80 hover:text-blue-200 transition-colors mb-10 group"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem", letterSpacing: "0.05em" }}
             >
               <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
@@ -87,7 +87,7 @@ export function InsightArticlePage() {
 
             <div className="flex items-center gap-4 mb-6">
               <span
-                className="text-blue-300/40 uppercase tracking-[0.15em]"
+                className="text-blue-300/80 uppercase tracking-[0.15em]"
                 style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.7rem", fontWeight: 600 }}
               >
                 {article.category}
@@ -107,13 +107,13 @@ export function InsightArticlePage() {
             </h1>
 
             <p
-              className="text-white/50 mb-8"
+              className="text-white/65 mb-8"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.1rem", lineHeight: "1.8" }}
             >
               {article.excerpt}
             </p>
 
-            <div className="flex items-center gap-6 text-white/25">
+            <div className="flex items-center gap-6 text-white/65">
               <div className="flex items-center gap-1.5">
                 <Calendar size={13} />
                 <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem" }}>
@@ -156,7 +156,7 @@ export function InsightArticlePage() {
                 {section.paragraphs.map((p, pi) => (
                   <p
                     key={pi}
-                    className="text-white/45 mb-6 last:mb-0"
+                    className="text-white/65 mb-6 last:mb-0"
                     style={{ fontFamily: "'Inter', sans-serif", fontSize: "1rem", lineHeight: "2" }}
                   >
                     {p}
@@ -174,7 +174,7 @@ export function InsightArticlePage() {
           <AnimatedSection>
             <div className="p-8 border border-blue-400/10 hover:border-blue-400/20 transition-colors duration-500">
               <p
-                className="text-blue-300/30 uppercase tracking-[0.15em] mb-3"
+                className="text-blue-300/80 uppercase tracking-[0.15em] mb-3"
                 style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.65rem", fontWeight: 600 }}
               >
                 About the Author
@@ -186,7 +186,7 @@ export function InsightArticlePage() {
                 Kind Supply Digital
               </p>
               <p
-                className="text-white/40"
+                className="text-white/65"
                 style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", lineHeight: "1.7" }}
               >
                 Kind Supply Digital is a healthcare-focused digital agency specializing in website
@@ -209,7 +209,7 @@ export function InsightArticlePage() {
                   className="group block p-6 border border-white/5 hover:border-blue-400/20 transition-all duration-500"
                 >
                   <span
-                    className="text-white/20 uppercase tracking-[0.15em] mb-3 block"
+                    className="text-white/65 uppercase tracking-[0.15em] mb-3 block"
                     style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.65rem", fontWeight: 600 }}
                   >
                     Previous Article
@@ -232,7 +232,7 @@ export function InsightArticlePage() {
                   className="group block p-6 border border-white/5 hover:border-blue-400/20 transition-all duration-500 text-right"
                 >
                   <span
-                    className="text-white/20 uppercase tracking-[0.15em] mb-3 block"
+                    className="text-white/65 uppercase tracking-[0.15em] mb-3 block"
                     style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.65rem", fontWeight: 600 }}
                   >
                     Next Article
@@ -265,18 +265,18 @@ export function InsightArticlePage() {
               Ready to Apply These Strategies?
             </h2>
             <p
-              className="text-white/35 mb-12 max-w-xl mx-auto"
+              className="text-white/65 mb-12 max-w-xl mx-auto"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.05rem", lineHeight: "1.8" }}
             >
               Let's discuss how Kind Supply Digital can implement these strategies for your
               behavioral health organization.
             </p>
             <Link
-              to="/contact"
+              to="/book"
               className="inline-flex items-center gap-3 px-12 py-5 bg-blue-500 text-[#0f172a] font-medium hover:bg-blue-400 transition-all duration-300 group"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", fontWeight: 500, letterSpacing: "0.05em" }}
             >
-              Get Your Free Consultation
+              Book 15 Minutes
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </AnimatedSection>

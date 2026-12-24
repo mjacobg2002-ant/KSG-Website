@@ -1,12 +1,12 @@
 /*
  * Shared type scale, form styles and helpers for the dental funnel pages
  * (/audit, /demo-call, /map-gap, /start, /portal/:slug). Same families and
- * scale as /dental-marketing and /dental-roi.
+ * scale as /dental-marketing and /calculator.
  */
 import { useEffect, useState, type ReactNode } from "react";
 
-export const INTER = "'Inter', sans-serif";
-export const PLAYFAIR = "'Playfair Display', serif";
+export const INTER = "'Inter', 'Inter Fallback', sans-serif";
+export const PLAYFAIR = "'Playfair Display', 'Playfair Fallback', serif";
 export const CREAM = "#f4f0e7";
 /** Gold dark enough for text on cream (5.4:1). */
 export const GOLD_ON_CREAM = "#7a5c26";
@@ -37,7 +37,7 @@ export const ghostButton =
 export const buttonText = { fontFamily: INTER, fontSize: "0.92rem", fontWeight: 600, letterSpacing: "0.02em" } as const;
 
 export const inputClass =
-  "w-full min-h-[50px] px-4 bg-[#0a1120] border border-white/15 text-white placeholder:text-white/30 focus:border-blue-400 focus:outline-none transition-colors";
+  "w-full min-h-[50px] px-4 bg-[#0a1120] border border-white/15 text-white placeholder:text-white/55 focus:border-blue-400 focus:outline-none transition-colors";
 export const labelClass = "block text-white/75 mb-2";
 export const labelStyle = { fontFamily: INTER, fontSize: "0.8rem", fontWeight: 500, letterSpacing: "0.03em" } as const;
 

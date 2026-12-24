@@ -32,7 +32,7 @@ export function CartPage() {
               <p className="text-white" style={{ ...body("1.05rem", 1.4), fontWeight: 600 }}>{suggested.name}</p>
               <p className="text-white/60 mt-2" style={body("0.94rem")}>{suggested.blurb}</p>
               <p className="text-white mt-4" style={body("1rem")}>
-                <span style={{ fontWeight: 600 }}>${suggested.monthly}</span> <span className="text-white/55">/ month</span>
+                <span style={{ fontWeight: 600 }}>${suggested.monthly}</span> <span className="text-white/65">/ month</span>
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mt-6">
                 <AddToCartButton />
@@ -48,11 +48,11 @@ export function CartPage() {
                   <li key={p.id} className="p-5 sm:p-6 flex gap-4 items-start">
                     <div className="flex-1 min-w-0">
                       <Link to={p.path} className="text-white hover:text-blue-200 transition-colors" style={{ ...body("1.05rem", 1.4), fontWeight: 600 }}>{p.name}</Link>
-                      <p className="text-white/55 mt-1.5" style={body("0.9rem", 1.55)}>{p.blurb}</p>
+                      <p className="text-white/65 mt-1.5" style={body("0.9rem", 1.55)}>{p.blurb}</p>
                       <button
                         type="button"
                         onClick={() => removeFromCart(p.id)}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] mt-1 text-white/50 hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] mt-1 text-white/65 hover:text-white transition-colors"
                         style={body("0.85rem")}
                       >
                         <Trash2 size={14} aria-hidden="true" /> Remove
@@ -60,7 +60,7 @@ export function CartPage() {
                     </div>
                     <p className="text-white text-right shrink-0" style={body("1rem", 1.4)}>
                       <span style={{ fontWeight: 600 }}>${p.monthly}</span>
-                      <span className="block text-white/50" style={body("0.8rem")}>per month</span>
+                      <span className="block text-white/65" style={body("0.8rem")}>per month</span>
                     </p>
                   </li>
                 ))}
@@ -71,7 +71,7 @@ export function CartPage() {
                   <p className="text-white/70" style={body("0.95rem")}>Due today</p>
                   <p className="text-white" style={{ ...body("1.4rem", 1.2), fontWeight: 600 }}>${total}</p>
                 </div>
-                <p className="text-white/50 mt-1" style={body("0.85rem")}>Then ${total} every month.</p>
+                <p className="text-white/65 mt-1" style={body("0.85rem")}>Then ${total} every month.</p>
 
                 <p className="text-white/80 mt-6 mb-3" style={{ ...body("0.88rem"), fontWeight: 600 }}>Checkout asks for these to set up your meeting:</p>
                 <ul className="flex flex-col gap-2 mb-6">
@@ -87,10 +87,10 @@ export function CartPage() {
                   Check out securely
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </a>
-                <p className="flex items-center justify-center gap-2 text-white/45 mt-3" style={body("0.8rem")}>
+                <p className="flex items-center justify-center gap-2 text-white/65 mt-3" style={body("0.8rem")}>
                   <Lock size={13} aria-hidden="true" /> Payment handled by Stripe
                 </p>
-                <p className="text-white/45 mt-5 text-center" style={body("0.82rem")}>
+                <p className="text-white/65 mt-5 text-center" style={body("0.82rem")}>
                   Questions? <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 text-white/70 hover:text-white">Email us</a>
                 </p>
               </aside>

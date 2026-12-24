@@ -73,7 +73,7 @@ export function PortalPage() {
 
   const head = (
     <SEOHead
-      title={client ? `${client.practiceName}: Launch & Guarantee Tracker | Kind Supply Digital` : "Client Portal | Kind Supply Digital"}
+      title={client ? `${client.practiceName}: Launch Tracker | Kind Supply Digital` : "Client Portal | Kind Supply Digital"}
       description="Client launch status and first-month new-patient guarantee tracker."
       canonical={`${SITE}/portal/${slug}`}
       noIndex
@@ -173,13 +173,13 @@ export function PortalPage() {
               return (
                 <li key={s.key} aria-current={st === "in-progress" ? "step" : undefined} className={`relative p-5 border ${st === "complete" ? "border-[#4f9a66]/45 bg-[#13261c]" : st === "in-progress" ? "border-blue-400/60 bg-[#1a1f2b]" : "border-white/10 bg-[#0c1525]"}`}>
                   <div className="flex items-center justify-between mb-4">
-                    <span className={`w-9 h-9 rounded-full flex items-center justify-center ${st === "complete" ? "bg-[#4f9a66] text-[#0f172a]" : st === "in-progress" ? "bg-blue-500 text-[#0f172a]" : "border border-white/20 text-white/40"}`}>
+                    <span className={`w-9 h-9 rounded-full flex items-center justify-center ${st === "complete" ? "bg-[#4f9a66] text-[#0f172a]" : st === "in-progress" ? "bg-blue-500 text-[#0f172a]" : "border border-white/20 text-white/65"}`}>
                       {st === "complete" ? <Check size={17} strokeWidth={3} aria-hidden="true" /> : <Icon size={16} aria-hidden="true" />}
                     </span>
-                    <span className="text-white/40 tabular-nums" style={{ fontFamily: INTER, fontSize: "0.72rem", fontWeight: 600 }}>{i + 1} / {stages.length}</span>
+                    <span className="text-white/65 tabular-nums" style={{ fontFamily: INTER, fontSize: "0.72rem", fontWeight: 600 }}>{i + 1} / {stages.length}</span>
                   </div>
                   <p className="text-white" style={{ fontFamily: INTER, fontSize: "1rem", fontWeight: 600, lineHeight: 1.3 }}>{s.title}</p>
-                  <p className={`uppercase mt-1.5 ${st === "complete" ? "text-[#a9d7b0]" : st === "in-progress" ? "text-blue-300" : "text-white/40"}`} style={{ fontFamily: INTER, fontSize: "0.66rem", fontWeight: 700, letterSpacing: "0.14em" }}>
+                  <p className={`uppercase mt-1.5 ${st === "complete" ? "text-[#a9d7b0]" : st === "in-progress" ? "text-blue-300" : "text-white/65"}`} style={{ fontFamily: INTER, fontSize: "0.66rem", fontWeight: 700, letterSpacing: "0.14em" }}>
                     {STATUS_LABEL[st]}{s.when && st !== "upcoming" ? ` · ${fmt(s.when)}` : ""}
                   </p>
                   {s.stage.note && <p className="text-white/60 mt-3" style={body("0.84rem", 1.55)}>{s.stage.note}</p>}
@@ -207,8 +207,8 @@ export function PortalPage() {
                 const filled = i < count;
                 return (
                   <div key={i} className={`flex-1 h-24 sm:h-28 flex flex-col items-center justify-center gap-2 border-2 transition-colors ${filled ? "border-[#4f9a66] bg-[#4f9a66]/15" : "border-dashed border-white/20"}`}>
-                    {filled ? <CalendarCheck size={26} className="text-[#a9d7b0]" aria-hidden="true" /> : <span className="text-white/25" style={{ fontFamily: PLAYFAIR, fontSize: "1.8rem" }}>{i + 1}</span>}
-                    <span className={filled ? "text-[#a9d7b0]" : "text-white/35"} style={{ fontFamily: INTER, fontSize: "0.7rem", fontWeight: 600, letterSpacing: "0.1em" }}>{filled ? "BOOKED" : "OPEN"}</span>
+                    {filled ? <CalendarCheck size={26} className="text-[#a9d7b0]" aria-hidden="true" /> : <span className="text-white/65" style={{ fontFamily: PLAYFAIR, fontSize: "1.8rem" }}>{i + 1}</span>}
+                    <span className={filled ? "text-[#a9d7b0]" : "text-white/65"} style={{ fontFamily: INTER, fontSize: "0.7rem", fontWeight: 600, letterSpacing: "0.1em" }}>{filled ? "BOOKED" : "OPEN"}</span>
                   </div>
                 );
               })}
@@ -237,7 +237,7 @@ export function PortalPage() {
           <div>
             <h3 className="text-white mb-4" style={{ fontFamily: INTER, fontSize: "0.95rem", fontWeight: 600 }}>Booked new patients logged</h3>
             {booked.length === 0 ? (
-              <p className="border border-dashed border-white/15 text-white/45 p-5" style={body("0.9rem")}>None logged yet. Each booked new patient appears here with the date and where it came from.</p>
+              <p className="border border-dashed border-white/15 text-white/65 p-5" style={body("0.9rem")}>None logged yet. Each booked new patient appears here with the date and where it came from.</p>
             ) : (
               <ol className="flex flex-col gap-2">
                 {booked.map((b, i) => (
@@ -245,13 +245,13 @@ export function PortalPage() {
                     <span className="w-7 h-7 rounded-full bg-[#4f9a66] text-[#0f172a] flex items-center justify-center shrink-0 tabular-nums" style={{ fontFamily: INTER, fontSize: "0.8rem", fontWeight: 700 }}>{i + 1}</span>
                     <span className="flex-1 min-w-0">
                       <span className="block text-white" style={{ fontFamily: INTER, fontSize: "0.92rem", fontWeight: 500 }}>{b.source || "Booked new patient"}</span>
-                      <span className="block text-white/50" style={{ fontFamily: INTER, fontSize: "0.78rem" }}>{b.when ? fmt(b.when) : "Date pending"}</span>
+                      <span className="block text-white/65" style={{ fontFamily: INTER, fontSize: "0.78rem" }}>{b.when ? fmt(b.when) : "Date pending"}</span>
                     </span>
                   </li>
                 ))}
               </ol>
             )}
-            <p className="text-white/40 mt-4" style={body("0.78rem", 1.6)}>
+            <p className="text-white/65 mt-4" style={body("0.78rem", 1.6)}>
               A booked patient is a new patient who schedules by phone from the ads or after clicking through to your site. No patient names or details are shown here.
             </p>
           </div>
@@ -271,22 +271,22 @@ export function PortalPage() {
                   <Icon size={20} className="text-blue-300 shrink-0 mt-0.5" aria-hidden="true" />
                   <span className="flex-1">
                     <span className="block text-white" style={{ fontFamily: INTER, fontSize: "0.98rem", fontWeight: 600 }}>{label}</span>
-                    <span className="block text-white/55 mt-1" style={body("0.82rem", 1.4)}>{hint}</span>
+                    <span className="block text-white/65 mt-1" style={body("0.82rem", 1.4)}>{hint}</span>
                   </span>
-                  <ArrowUpRight size={16} className="text-white/40 group-hover:text-blue-300 transition-colors" aria-hidden="true" />
+                  <ArrowUpRight size={16} className="text-white/65 group-hover:text-blue-300 transition-colors" aria-hidden="true" />
                 </a>
               ) : (
                 <div key={label} className="flex items-start gap-4 p-5 border border-dashed border-white/12 min-h-[88px]">
-                  <Icon size={20} className="text-white/30 shrink-0 mt-0.5" aria-hidden="true" />
+                  <Icon size={20} className="text-white/65 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
                     <span className="block text-white/60" style={{ fontFamily: INTER, fontSize: "0.98rem", fontWeight: 600 }}>{label}</span>
-                    <span className="block text-white/40 mt-1" style={body("0.82rem", 1.4)}>Not connected yet</span>
+                    <span className="block text-white/65 mt-1" style={body("0.82rem", 1.4)}>Not connected yet</span>
                   </span>
                 </div>
               )
             )}
           </div>
-          <p className="text-white/55 mt-8" style={body("0.9rem")}>
+          <p className="text-white/65 mt-8" style={body("0.9rem")}>
             Questions about anything on this page? <a className="underline underline-offset-4 text-blue-200" href={`mailto:${LEADS_EMAIL}`}>{LEADS_EMAIL}</a>.
           </p>
         </div>

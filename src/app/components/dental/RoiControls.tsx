@@ -1,6 +1,6 @@
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 
-const INTER = "'Inter', sans-serif";
+const INTER = "'Inter', 'Inter Fallback', sans-serif";
 
 type RangeFieldProps = {
   label: string;
@@ -64,7 +64,7 @@ export function RangeField({
         <label htmlFor={`${id}-range`} className="text-white" style={{ fontFamily: INTER, fontSize: "0.98rem", fontWeight: 500, lineHeight: 1.35 }}>
           {label}
         </label>
-        <div className="shrink-0 flex items-center h-11 w-[7.25rem] border border-white/25 bg-white/[0.04] focus-within:border-blue-400 transition-colors">
+        <div className="shrink-0 flex items-center h-[46px] w-[7.25rem] border border-white/25 bg-white/[0.04] focus-within:border-blue-400 transition-colors">
           {prefix ? (
             <span className="pl-3 text-white/60" style={{ fontFamily: INTER, fontSize: "1rem" }} aria-hidden="true">
               {prefix}
@@ -108,7 +108,7 @@ export function RangeField({
           onChange(snap(Number(e.target.value)));
         }}
       />
-      <div className="flex justify-between text-white/45 tabular-nums lining-nums -mt-1" style={{ fontFamily: INTER, fontSize: "0.72rem" }} aria-hidden="true">
+      <div className="flex justify-between text-white/65 tabular-nums lining-nums -mt-1" style={{ fontFamily: INTER, fontSize: "0.72rem" }} aria-hidden="true">
         <span>{fmt(min)}</span>
         <span>{fmt(max)}</span>
       </div>

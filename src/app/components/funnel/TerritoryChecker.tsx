@@ -81,9 +81,9 @@ export function TerritoryChecker({ initialZip = "", practice = "", headingId }: 
       <div className="flex items-start gap-4 mb-6">
         <MapPin size={22} className="text-blue-300 shrink-0 mt-1" aria-hidden="true" />
         <div>
-          <h3 id={headingId} className="text-white mb-2" style={{ fontFamily: PLAYFAIR, fontSize: "1.55rem", fontWeight: 400, lineHeight: 1.2 }}>
+          <h2 id={headingId} className="text-white mb-2" style={{ fontFamily: PLAYFAIR, fontSize: "1.55rem", fontWeight: 400, lineHeight: 1.2 }}>
             Is your ZIP code still open?
-          </h3>
+          </h2>
           <p className="text-white/60" style={body("0.95rem")}>
             We cap every ZIP code at {SLOTS_PER_ZIP} partner practices, so you aren&rsquo;t bidding against a dozen offices on the same block for the same patients.
           </p>

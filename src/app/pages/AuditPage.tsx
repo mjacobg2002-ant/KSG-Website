@@ -1,7 +1,8 @@
+import { Link } from "react-router";
+import { BOOK_PATH } from "../siteConfig";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AlertTriangle, ArrowRight, Check, Info, Loader2, X } from "lucide-react";
 import { SEOHead, SITE } from "../components/SEOHead";
-import { BOOK_CALL_URL } from "../components/dental/dentalConfig";
 import { Eyebrow, INTER, PLAYFAIR, body, buttonText, cleanText, display, focusScope, goldButton, inputClass, labelClass, labelStyle, leadError, loadSavedLead, saveLead, useQueryParams } from "../components/funnel/ui";
 
 const PAGE_URL = `${SITE}/audit`;
@@ -49,7 +50,7 @@ function Gauge({ score, color }: { score: number; color: string }) {
       </svg>
       <p className="absolute inset-x-0 bottom-0 text-center text-white tabular-nums whitespace-nowrap" style={{ fontFamily: INTER, lineHeight: 1 }}>
         <span style={{ fontSize: "2.6rem", fontWeight: 600 }}>{score.toFixed(1)}</span>
-        <span className="text-white/45" style={{ fontSize: "1.1rem", fontWeight: 500 }}> / 10</span>
+        <span className="text-white/65" style={{ fontSize: "1.1rem", fontWeight: 500 }}> / 10</span>
       </p>
     </div>
   );
@@ -136,20 +137,20 @@ export function AuditPage() {
           <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform shrink-0" aria-hidden="true" />
         </a>
       </div>
-      <p className="text-white/45 mt-4" style={body("0.76rem", 1.55)}>
+      <p className="text-white/65 mt-4" style={body("0.76rem", 1.55)}>
         Guarantee: 3 booked new patients in your first 30 days of ads, or your first payment back. Conditions apply; see the agreement.
       </p>
-      <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] mt-2 text-blue-200 underline underline-offset-4" style={body("0.88rem")}>
-        Or book 15 minutes to walk through this report
-      </a>
+      <Link to={BOOK_PATH} className="inline-flex items-center min-h-[44px] mt-2 text-blue-200 underline underline-offset-4" style={body("0.88rem")}>
+        Or Book 15 Minutes to walk through this report
+      </Link>
     </aside>
   );
 
   return (
     <div className={focusScope}>
       <SEOHead
-        title="Free Dental Website & Local Rank Check | Kind Supply Digital"
-        description="Scan your dental practice's website in seconds: mobile speed, title and meta tags, Dentist schema, click-to-call, online booking and tracking pixels, scored 1 to 10."
+        title="Free Dental Website & Rank Check | Kind Supply Digital"
+        description="Scan your dental website free: mobile speed, titles, Dentist schema, click-to-call, online booking, and tracking pixels, scored from 1 to 10 in seconds."
         keywords="dental website audit, dental SEO check, dentist website grader, local rank check dentist, dental schema checker"
         canonical={PAGE_URL}
       />
@@ -237,7 +238,7 @@ export function AuditPage() {
                   <p className="text-white mb-2" style={{ fontFamily: INTER, fontSize: "0.95rem", fontWeight: 600 }}>How This Impacts Your Local Google Rank</p>
                   <p className="text-white/75" style={body("0.95rem")}>{report.summary}</p>
                 </div>
-                {report.emailedCopy && <p className="text-white/55 mt-4" style={body("0.84rem")}>A copy of this report is on its way to your inbox.</p>}
+                {report.emailedCopy && <p className="text-white/65 mt-4" style={body("0.84rem")}>A copy of this report is on its way to your inbox.</p>}
               </div>
 
               <div className="lg:hidden mt-6">{upgradeBox(false)}</div>
@@ -256,7 +257,7 @@ export function AuditPage() {
                           </span>
                           <div className="min-w-0">
                             <p className="text-white" style={{ fontFamily: INTER, fontSize: "0.98rem", fontWeight: 600 }}>
-                              {c.label} <span className="text-white/45 uppercase ml-1" style={{ fontSize: "0.66rem", letterSpacing: "0.14em" }}>{ui.label}</span>
+                              {c.label} <span className="text-white/65 uppercase ml-1" style={{ fontSize: "0.66rem", letterSpacing: "0.14em" }}>{ui.label}</span>
                             </p>
                             <p className="text-white/65 mt-1.5 break-words" style={body("0.9rem", 1.6)}>{c.detail}</p>
                           </div>
@@ -275,14 +276,14 @@ export function AuditPage() {
                       <tr className="border-t border-white/10"><td className="py-2.5 text-white/75">Starting score</td><td className="py-2.5 text-right text-white tabular-nums">10.0</td></tr>
                       {report.deductions.map((d) => (
                         <tr key={d.id} className="border-t border-white/10">
-                          <td className="py-2.5 pr-4 text-white/75">{d.label} <span className="text-white/35">(up to −{d.max.toFixed(1)})</span></td>
+                          <td className="py-2.5 pr-4 text-white/75">{d.label} <span className="text-white/65">(up to −{d.max.toFixed(1)})</span></td>
                           <td className={`py-2.5 text-right tabular-nums ${d.points ? "text-[#f3b6b2]" : "text-[#a9d7b0]"}`}>{d.points ? `−${d.points.toFixed(1)}` : "0.0"}</td>
                         </tr>
                       ))}
                       <tr className="border-t border-white/25"><td className="py-2.5 text-white font-semibold">Score (minimum 1.0)</td><td className="py-2.5 text-right text-white font-semibold tabular-nums">{report.score.toFixed(1)}</td></tr>
                     </tbody>
                   </table>
-                  <p className="text-white/45 mt-4" style={body("0.78rem", 1.6)}>
+                  <p className="text-white/65 mt-4" style={body("0.78rem", 1.6)}>
                     {report.speed.source === "psi" ? "Mobile speed is from Google PageSpeed Insights." : "Google PageSpeed Insights didn't answer in time, so mobile speed is an estimate from server response and page weight."} Everything else is read from the homepage's live source code at the moment of the scan. Content added by scripts after the page loads may not be seen. This is an automated check, not legal or compliance advice.
                   </p>
                 </div>

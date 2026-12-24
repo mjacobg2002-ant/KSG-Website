@@ -20,9 +20,6 @@
       here or every page ships a duplicate that conflicts with the per-route one.
     -->
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <!-- Meta Pixel Code -->
     <script>
       !function(f,b,e,v,n,t,s)
@@ -51,27 +48,25 @@
       double-renders the app: the original prerendered tree is left in the DOM
       (invisible, animations frozen) while a second tree mounts beside it.
       Stripping the SSR marker before the app boots forces a single clean
-      createRoot render into #root. The prerendered HTML is still served to
-      crawlers for SEO — this only changes client behavior. Runs before the
-      deferred module script below.
+      createRoot render into #root. The prerendered markup stays on screen until
+      that first render replaces it, so visitors see the page before the script
+      has loaded. Runs before the deferred module script below.
     -->
     <script>
       (function () {
         var el = document.querySelector("[data-server-rendered]");
-        if (el) {
-          el.removeAttribute("data-server-rendered");
-          el.replaceChildren();
-        }
+        if (el) el.removeAttribute("data-server-rendered");
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>
 
-    <!-- LeadConnector (GoHighLevel) SMS opt-in chat widget -->
+    <!-- LeadConnector (GoHighLevel) SMS opt-in chat widget: OFF for now.
+         To bring it back, uncomment this script and set CHAT_ENABLED to true in src/app/siteConfig.ts.
     <script
       src="https://widgets.leadconnectorhq.com/loader.js"
       data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
       data-widget-id="6a6209c221f6baad676e5c7c"
     ></script>
-    <!-- End LeadConnector chat widget -->
+    End LeadConnector chat widget -->
   </body>
 </html>

@@ -174,7 +174,7 @@ export function HomePage() {
       <FinalCta
         title={<>The patients you lost this week aren&rsquo;t coming back. <span className="text-blue-200">Next week&rsquo;s still can.</span></>}
         text="Bring your website and your questions. In 15 minutes we'll tell you where we would start and which program fits, if either does."
-        note={`Limits we hold: 3 partner practices per ZIP code, and ${INTRO.spots} spots at the introductory price.`}
+        note={`Only ${INTRO.spots} practices get the ${INTRO.name} price, and we cap every ZIP code at 3 partner practices.`}
       />
 
       {/* One restrained line for the other niches */}

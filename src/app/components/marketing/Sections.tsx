@@ -172,7 +172,7 @@ export function LeadRescueAddOn() {
             ))}
           </ul>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-            <p className="m-0 text-blue-200" style={{ ...body("1.05rem", 1.4), fontWeight: 600 }} data-placeholder="lead-rescue-price">{LEAD_RESCUE_PRICE}</p>
+            {LEAD_RESCUE_PRICE && <p className="m-0 text-blue-200" style={{ ...body("1.05rem", 1.4), fontWeight: 600 }}>{LEAD_RESCUE_PRICE}</p>}
             <Link to="/demo-call" className="group inline-flex items-center gap-2.5 min-h-[48px] text-white underline underline-offset-4 hover:text-blue-200" style={{ ...body("0.96rem"), fontWeight: 500 }}>
               Simulate a missed call to a dental office
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />

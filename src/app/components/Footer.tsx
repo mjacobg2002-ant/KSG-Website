@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import logoWhite from "../../imports/kind-supply-digital-logo-white.svg";
 import { DENTAL_TOOLS } from "../data/dentalTools";
-import { ASSESSMENT_LABEL, ASSESSMENT_PATH, BOOK_LABEL, BOOK_PATH, EMAIL, OTHER_WORK, PRICING_HREF } from "../siteConfig";
+import { ASSESSMENT_LABEL, ASSESSMENT_PATH, BOOK_LABEL, BOOK_PATH, EMAIL, OTHER_WORK, PHONE, PRICING_HREF } from "../siteConfig";
 import { PhoneLink } from "./PhoneLink";
 
 const text = { fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.88rem", lineHeight: 1.5 } as const;
@@ -37,9 +37,11 @@ export function Footer() {
               Websites, local SEO, and Google Ads management that help independent dental practices book more patients.
             </p>
             <ul className="list-none m-0 p-0" style={text}>
-              <li>
-                <PhoneLink prefix={<Phone size={14} className="shrink-0" aria-hidden="true" />} className={`${linkClass} gap-2.5`} />
-              </li>
+              {PHONE && (
+                <li>
+                  <PhoneLink prefix={<Phone size={14} className="shrink-0" aria-hidden="true" />} className={`${linkClass} gap-2.5`} />
+                </li>
+              )}
               <li>
                 <a href={`mailto:${EMAIL}`} className={`${linkClass} gap-2.5 [overflow-wrap:anywhere]`}>
                   <Mail size={14} className="shrink-0" aria-hidden="true" />

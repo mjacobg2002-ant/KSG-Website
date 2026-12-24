@@ -119,7 +119,7 @@ function NichePage({ n }: { n: Niche }) {
           <div className={n.founding ? "bg-white/65 border border-[#0f172a]/20 border-t-4 border-t-[#7a5c26] p-6 sm:p-9" : ""}>
             <Eyebrow onCream>Pricing</Eyebrow>
             <h2 id="pricing-title" className="mb-4" style={display("clamp(1.8rem, 3vw, 2.5rem)")}>{n.pricing.title}</h2>
-            {n.pricing.amount && <p className="mb-4" style={display("clamp(2.2rem, 4vw, 3rem)")} data-placeholder="niche-pricing">{n.pricing.amount}</p>}
+            {n.pricing.amount && <p className="mb-4" style={display("clamp(2.2rem, 4vw, 3rem)")}>{n.pricing.amount}</p>}
             <p className="text-[#0f172a]/80 mb-6" style={body("1rem", 1.75)}>{n.pricing.text}</p>
             {n.founding && <PointList items={n.pricing.points} />}
             {n.founding && <BookButton onCream className="mt-7 max-sm:w-full" />}

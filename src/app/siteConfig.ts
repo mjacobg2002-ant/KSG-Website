@@ -1,20 +1,21 @@
 /*
  * Site-wide contact details and the values still waiting on the owner.
  *
- * TO FILL IN: anything in [BRACKETS] below shows on the site exactly as
- * written until it is replaced. The full list is PHONE, LEAD_RESCUE_PRICE and
- * NICHE_PRICING.
+ * PHONE, LEAD_RESCUE_PRICE and NICHE_PRICING are empty for now. Each one stays
+ * hidden on the site until a real value is set here.
  */
 
-/** Set to a number like "(703) 555-0100". Turns every phone slot into a tel: link and adds it to the schema. */
+/** Set to a number like "(703) 555-0100". While null, no phone number or Call button appears anywhere. */
 export const PHONE: string | null = null;
-export const PHONE_PLACEHOLDER = "[PHONE]";
+
+/** Chat bubble. Also uncomment its script in index.html when turning this on. */
+export const CHAT_ENABLED: boolean = false;
 
 /** Lead Rescue add-on price for dental practices, e.g. "From $297/month". */
-export const LEAD_RESCUE_PRICE = "[FROM $X/MONTH]";
+export const LEAD_RESCUE_PRICE: string | null = null;
 
 /** Home services and law firm pricing line, e.g. "From $1,500/month". Also set per page in data/niches.ts if they differ. */
-export const NICHE_PRICING = "[PRICING]";
+export const NICHE_PRICING: string | undefined = undefined;
 
 export const EMAIL = "partnerships@kindsupplydigital.com";
 

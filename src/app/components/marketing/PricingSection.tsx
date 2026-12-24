@@ -34,7 +34,7 @@ export function PricingSection({ id = "pricing", enrollLinks = false }: { id?: s
           {/* Card A: intro offer */}
           <article className="flex flex-col bg-[#0f172a] bg-[radial-gradient(ellipse_at_top_right,#2a3b5e,#0f172a_62%)] text-white shadow-[0_40px_80px_-40px_rgba(15,23,42,0.75)] hover:-translate-y-1 transition-transform duration-500 border-t-4 border-blue-500 p-6 sm:p-9" aria-labelledby={`${id}-intro`} data-cta="pricing-intro">
             <p className="self-start bg-blue-500 text-[#0f172a] px-3 py-1.5 mb-6 uppercase" style={{ ...body("0.72rem", 1.3), fontWeight: 700, letterSpacing: "0.12em" }}>
-              Limited: First {INTRO.spots} Practices
+              One-Time Offer · Only {INTRO.spots} Spots
             </p>
             <h3 id={`${id}-intro`} className="mb-3" style={display("1.75rem")}>{INTRO.name}</h3>
             <p className="m-0" style={display("clamp(3rem, 5.4vw, 4.4rem)")}>
@@ -43,6 +43,11 @@ export function PricingSection({ id = "pricing", enrollLinks = false }: { id?: s
             </p>
             <p className="font-semibold mt-2 mb-6" style={body("1rem", 1.5)}>
               {INTRO.months}-month program · {usd(INTRO.monthly * INTRO.months)} in total
+            </p>
+            {/* Scarcity uses the real cap only. Show a claimed count here only if it is the true number of signed practices. */}
+            <p className="border-l-2 border-blue-500 bg-blue-500/10 pl-4 pr-3 py-3 mb-7 text-blue-100" style={body("0.95rem", 1.55)}>
+              <strong className="text-white">First {INTRO.spots} practices only.</strong> When the {INTRO.spots} spots are gone, so is
+              the {usd(INTRO.monthly)} price. We won&rsquo;t offer it again.
             </p>
             <ul className="list-none m-0 p-0 space-y-3 text-white/85 mb-7 [&_svg]:text-blue-300!" style={body("0.96rem", 1.6)}>
               <Feature>New website of up to {INTRO.pages} pages, hosted during the program</Feature>

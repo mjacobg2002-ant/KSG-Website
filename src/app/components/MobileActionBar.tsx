@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { ArrowRight, Phone } from "lucide-react";
-import { BOOK_LABEL, BOOK_PATH } from "../siteConfig";
+import { BOOK_LABEL, BOOK_PATH, CHAT_ENABLED, PHONE } from "../siteConfig";
 import { PhoneLink } from "./PhoneLink";
 
 /** Pages with their own single action, where the bar would compete or cover it. */
@@ -11,7 +11,7 @@ export const hidesActionBar = (pathname: string) =>
 /*
  * The LeadConnector chat bubble sits in the bottom-right corner, on top of the
  * Book button. Its widget has an open shadow root, so one style rule lifts it
- * above the bar. The vendor script in index.html is untouched.
+ * above the bar. Only runs while CHAT_ENABLED is on.
  */
 const LIFT_ID = "ks-lift-above-bar";
 const LIFT_CSS = `@media (max-width: 1023.98px) {
@@ -45,18 +45,18 @@ function useLiftChatBubble(active: boolean) {
   }, [active]);
 }
 
-/** Phone/tablet bar: call or book. Layout reserves matching space under the footer. */
+/** Phone/tablet bar: call (once PHONE is set) and book. Layout reserves matching space under the footer. */
 export function MobileActionBar() {
   const { pathname } = useLocation();
   const hidden = hidesActionBar(pathname);
-  useLiftChatBubble(!hidden);
+  useLiftChatBubble(CHAT_ENABLED && !hidden);
   if (hidden) return null;
   return (
     <div
       data-cta="mobile-bar"
       className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0a1120]/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="grid grid-cols-[2fr_3fr] gap-2 px-3 py-2.5" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.9rem", fontWeight: 600 }}>
+      <div className={`grid gap-2 px-3 py-2.5 ${PHONE ? "grid-cols-[2fr_3fr]" : ""}`} style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif", fontSize: "0.9rem", fontWeight: 600 }}>
         <PhoneLink
           prefix={<><Phone size={16} aria-hidden="true" /> Call </>}
           className="inline-flex items-center justify-center gap-1.5 min-h-[48px] border border-white/25 text-white whitespace-nowrap"

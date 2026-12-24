@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { ArrowRight, Mail, Calendar, MessageCircle } from "lucide-react";
+import { CHAT_ENABLED } from "../siteConfig";
 import { AnimatedSection } from "../components/AnimatedSection";
 import { SEOHead } from "../components/SEOHead";
 import { RoiHandoff } from "../components/dental/RoiHandoff";
@@ -11,7 +12,7 @@ export function ContactPage() {
     <div>
       <SEOHead
         title="Contact Us | Kind Supply Digital"
-        description="Contact Kind Supply Digital: book 15 minutes with the founder, text us, or email about dental websites, local SEO, and Google Ads. Replies within 24 hours."
+        description="Contact Kind Supply Digital: book 15 minutes with the founder, or email us about dental websites, local SEO, and Google Ads. Replies within 24 hours."
         canonical="https://www.kindsupplydigital.com/contact"
         structuredData={{
           "@type": "ContactPage",
@@ -99,7 +100,7 @@ export function ContactPage() {
       <section className="py-20">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <AnimatedSection>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className={`grid grid-cols-1 gap-6 ${CHAT_ENABLED ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
               {/* Book — primary */}
               <Link
                 to="/book"
@@ -132,32 +133,34 @@ export function ContactPage() {
               </Link>
 
               {/* Text us — chat widget */}
-              <div className="flex flex-col justify-between p-8 border border-white/15 bg-white/5 min-h-[240px]">
-                <div>
-                  <div className="w-12 h-12 mb-6 rounded-full border border-white/20 flex items-center justify-center">
-                    <MessageCircle size={20} className="text-blue-300/80" />
+              {CHAT_ENABLED && (
+                <div className="flex flex-col justify-between p-8 border border-white/15 bg-white/5 min-h-[240px]">
+                  <div>
+                    <div className="w-12 h-12 mb-6 rounded-full border border-white/20 flex items-center justify-center">
+                      <MessageCircle size={20} className="text-blue-300/80" />
+                    </div>
+                    <h2
+                      className="text-white mb-3"
+                      style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", fontWeight: 400 }}
+                    >
+                      Text us
+                    </h2>
+                    <p
+                      className="text-white/60"
+                      style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", lineHeight: "1.7" }}
+                    >
+                      Tap the chat bubble in the bottom corner and send us a message — we'll text you
+                      right back.
+                    </p>
                   </div>
-                  <h2
-                    className="text-white mb-3"
-                    style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", fontWeight: 400 }}
+                  <span
+                    className="inline-flex items-center gap-2 text-white/65 mt-6"
+                    style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.85rem", fontWeight: 500, letterSpacing: "0.03em" }}
                   >
-                    Text us
-                  </h2>
-                  <p
-                    className="text-white/60"
-                    style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", lineHeight: "1.7" }}
-                  >
-                    Tap the chat bubble in the bottom corner and send us a message — we'll text you
-                    right back.
-                  </p>
+                    Bottom-right corner ↘
+                  </span>
                 </div>
-                <span
-                  className="inline-flex items-center gap-2 text-white/65 mt-6"
-                  style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.85rem", fontWeight: 500, letterSpacing: "0.03em" }}
-                >
-                  Bottom-right corner ↘
-                </span>
-              </div>
+              )}
 
               {/* Email */}
               <a
